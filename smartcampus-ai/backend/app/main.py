@@ -6,9 +6,12 @@ Starts the server, registers routes, creates database tables on startup.
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import get_settings
 from app.db.database import create_tables
@@ -62,6 +65,21 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(email_router)
 app.include_router(complaint_router)
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+_INDEX_HTML = _REPO_ROOT / "index.html"
+_VOICE_JS_DIR = _REPO_ROOT / "design-arena-ui" / "js"
+
+if _VOICE_JS_DIR.is_dir():
+    app.mount("/design-arena-ui/js", StaticFiles(directory=str(_VOICE_JS_DIR)), name="voice_js")
+
+
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    """Serve the SmartCampus AI SPA entrypoint."""
+    if _INDEX_HTML.is_file():
+        return FileResponse(str(_INDEX_HTML), media_type="text/html")
+    return {"service": "SmartCampus AI", "docs": "/docs"}
 
 
 @app.get("/api/health")

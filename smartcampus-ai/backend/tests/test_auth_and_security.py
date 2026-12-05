@@ -163,3 +163,8 @@ def test_health_endpoints(client):
     assert h2.status_code == 200
     assert h2.json()["email_enabled"] is False
     assert client.get("/openapi.json").status_code == 200
+    root_res = client.get("/")
+    assert root_res.status_code == 200
+    assert "SmartCampus" in root_res.text
+    js_res = client.get("/design-arena-ui/js/voice-agent-service.js")
+    assert js_res.status_code == 200

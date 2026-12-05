@@ -2,10 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "smartcampus-ai/backend/**"
+      "includeFiles": "{index.html,design-arena-ui/**,smartcampus-ai/backend/**}"
     }
   },
   "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/design-arena-ui/js/(.*)",
+      "destination": "/api/index.py"
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index.py"
