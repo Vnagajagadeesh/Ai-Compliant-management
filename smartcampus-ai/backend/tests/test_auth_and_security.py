@@ -162,3 +162,4 @@ def test_health_endpoints(client):
     h2 = client.get("/api/email-health")
     assert h2.status_code == 200
     assert h2.json()["email_enabled"] is False
+    assert client.get("/openapi.json").status_code == 200
