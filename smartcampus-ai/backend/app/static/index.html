@@ -715,9 +715,7 @@ function showView(v){
 }
 function goLanding(){showView('landingView');}
 function goAuth(role){selectedRole=role||'student';paintRolePicker();showView('authView');}
-function pickRole(r){selectedRole=r;paintRolePicker();
-  paintRolePicker();
-}
+function pickRole(r){selectedRole=r;paintRolePicker();}
 let isRegisterMode = false;
 function toggleAuthMode(){
   isRegisterMode = !isRegisterMode;

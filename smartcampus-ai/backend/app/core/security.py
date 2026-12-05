@@ -11,8 +11,10 @@ import hashlib
 import hmac
 import json
 import os
+import threading
 import time
 import uuid
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -25,6 +27,48 @@ from app.db.database import get_db
 from app.models.user import RevokedTokenModel, UserModel
 
 _bearer_scheme = HTTPBearer(auto_error=False)
+
+
+class SlidingWindowRateLimiter:
+    """In-memory sliding-window rate limiter for auth abuse protection."""
+
+    def __init__(self, max_attempts: int, window_seconds: int = 60):
+        self.max_attempts = max_attempts
+        self.window_seconds = window_seconds
+        self._hits: Dict[str, deque] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def _prune(self, key: str, now: float) -> deque:
+        q = self._hits[key]
+        cutoff = now - self.window_seconds
+        while q and q[0] <= cutoff:
+            q.popleft()
+        return q
+
+    def check(self, key: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            q = self._prune(key, now)
+            if len(q) >= self.max_attempts:
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail="Too many authentication attempts. Please try again later.",
+                    headers={"Retry-After": str(self.window_seconds)},
+                )
+
+    def record(self, key: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            q = self._prune(key, now)
+            q.append(now)
+
+    def reset(self, key: str) -> None:
+        with self._lock:
+            self._hits.pop(key, None)
+
+
+login_rate_limiter = SlidingWindowRateLimiter(max_attempts=5, window_seconds=60)
+register_rate_limiter = SlidingWindowRateLimiter(max_attempts=10, window_seconds=60)
 
 
 def hash_password(password: str) -> str:

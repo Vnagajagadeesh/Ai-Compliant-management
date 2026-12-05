@@ -5,12 +5,21 @@ SmartCampus AI — Authentication API Routes
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
-from app.core.security import create_access_token, get_current_user, hash_password, revoke_token, verify_password
+from app.core.security import (
+    _bearer_scheme,
+    create_access_token,
+    get_current_user,
+    hash_password,
+    login_rate_limiter,
+    register_rate_limiter,
+    revoke_token,
+    verify_password,
+)
 from app.db.database import get_db
 from app.models.user import UserModel
 
@@ -48,9 +57,19 @@ class AuthTokenResponse(BaseModel):
     user: UserPublic
 
 
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
 @router.post("/register", response_model=AuthTokenResponse, status_code=status.HTTP_201_CREATED)
-def register(req: RegisterRequest, db: Session = Depends(get_db)):
+def register(req: RegisterRequest, request: Request, db: Session = Depends(get_db)):
     normalized_email = req.email.strip().lower()
+    rate_key = f"{_client_ip(request)}:{normalized_email}"
+    register_rate_limiter.check(rate_key)
+    register_rate_limiter.record(rate_key)
     existing = db.query(UserModel).filter(UserModel.email == normalized_email).first()
     if existing:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email is already registered.")
@@ -73,14 +92,19 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=AuthTokenResponse)
-def login(req: LoginRequest, db: Session = Depends(get_db)):
+def login(req: LoginRequest, request: Request, db: Session = Depends(get_db)):
     normalized_email = req.email.strip().lower()
+    rate_key = f"{_client_ip(request)}:{normalized_email}"
+    login_rate_limiter.check(rate_key)
+
     user = db.query(UserModel).filter(UserModel.email == normalized_email, UserModel.is_active.is_(True)).first()
     if not user or not verify_password(req.password, user.password_hash):
+        login_rate_limiter.record(rate_key)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
         )
+    login_rate_limiter.reset(rate_key)
     token = create_access_token({"sub": user.id, "role": user.role, "email": user.email})
     return AuthTokenResponse(access_token=token, user=UserPublic.model_validate(user))
 
@@ -92,9 +116,10 @@ def me(current_user: UserModel = Depends(get_current_user)):
 
 @router.post("/logout", status_code=status.HTTP_200_OK)
 def logout(
-    credentials: HTTPAuthorizationCredentials = Depends(HTTPBearer()),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(_bearer_scheme),
     current_user: UserModel = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    revoke_token(credentials.credentials, current_user.id, db)
+    if credentials and credentials.credentials:
+        revoke_token(credentials.credentials, current_user.id, db)
     return {"status": "signed_out"}

@@ -155,7 +155,59 @@ def test_frontend_route_protection_present():
     with TestClient(app) as client:
         res = client.get("/")
         assert res.status_code == 200
+        assert res.headers.get("X-Content-Type-Options") == "nosniff"
+        assert res.headers.get("X-Frame-Options") == "DENY"
         html = res.text
         assert "handleSessionExpired" in html
         assert "/api/v1/auth/logout" in html
         assert "!sessionStorage.getItem('sc_token') || !state.user" in html
+
+
+def test_security_headers_and_unauthenticated_logout():
+    with TestClient(app) as client:
+        health = client.get("/api/health")
+        assert health.status_code == 200
+        assert health.headers.get("Cache-Control") == "no-store"
+        assert client.post("/api/v1/auth/logout").status_code == 401
+
+
+def test_login_rate_limiter_blocks_brute_force():
+    email = "bruteforce.sec@smartcampus.edu"
+    _cleanup_emails(email)
+    try:
+        with TestClient(app) as client:
+            reg = client.post(
+                "/api/v1/auth/register",
+                json={"name": "BF User", "email": email, "password": "Password123!", "role": "student"},
+            )
+            assert reg.status_code == 201
+            for _ in range(5):
+                bad = client.post("/api/v1/auth/login", json={"email": email, "password": "WrongPassword!"})
+                assert bad.status_code == 401
+            blocked = client.post("/api/v1/auth/login", json={"email": email, "password": "WrongPassword!"})
+            assert blocked.status_code == 429
+    finally:
+        _cleanup_emails(email)
+
+
+def test_openapi_disabled_in_production(monkeypatch):
+    import importlib
+    import app.main as main_mod
+
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/postgres")
+    monkeypatch.setenv("JWT_SECRET_KEY", "prod-jwt-secret-key-0123456789abcdef")
+    monkeypatch.setenv("SECRET_KEY", "prod-app-secret-key-0123456789abcdef")
+    get_settings.cache_clear()
+    try:
+        reloaded = importlib.reload(main_mod)
+        assert reloaded.app.docs_url is None
+        assert reloaded.app.redoc_url is None
+        assert reloaded.app.openapi_url is None
+    finally:
+        monkeypatch.delenv("VERCEL", raising=False)
+        monkeypatch.delenv("DATABASE_URL", raising=False)
+        monkeypatch.delenv("JWT_SECRET_KEY", raising=False)
+        monkeypatch.delenv("SECRET_KEY", raising=False)
+        get_settings.cache_clear()
+        importlib.reload(main_mod)
