@@ -66,9 +66,10 @@ app.include_router(auth_router)
 app.include_router(email_router)
 app.include_router(complaint_router)
 
+_APP_STATIC = Path(__file__).resolve().parent / "static"
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_INDEX_HTML = _REPO_ROOT / "index.html"
-_VOICE_JS_DIR = _REPO_ROOT / "design-arena-ui" / "js"
+_INDEX_HTML = _APP_STATIC / "index.html" if (_APP_STATIC / "index.html").is_file() else (_REPO_ROOT / "index.html")
+_VOICE_JS_DIR = _APP_STATIC / "js" if (_APP_STATIC / "js").is_dir() else (_REPO_ROOT / "design-arena-ui" / "js")
 
 if _VOICE_JS_DIR.is_dir():
     app.mount("/design-arena-ui/js", StaticFiles(directory=str(_VOICE_JS_DIR)), name="voice_js")
