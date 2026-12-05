@@ -31,76 +31,98 @@ tailwind.config = {
 }
 </script>
 <style>
+:root {
+  --bg-canvas: #F5F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-muted: #EEF2F7;
+  --navy-900: #0B152E;
+  --navy-800: #0F1F3D;
+  --slate-700: #334155;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --brand-50: #EFF6FF;
+  --brand-100: #DBEAFE;
+  --brand-600: #2563EB;
+  --brand-700: #1D4ED8;
+  --violet-600: #7C3AED;
+  --border-subtle: #E6EBF3;
+  --border-strong: #CBD5E1;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgba(15,31,61,.04), 0 8px 24px -12px rgba(15,31,61,.08);
+  --shadow-hover: 0 4px 12px rgba(15,31,61,.07), 0 18px 36px -14px rgba(37,99,235,.16);
+  --shadow-focus: 0 0 0 3px rgba(37,99,235,.18);
+  --transition-fast: 160ms cubic-bezier(.2,.8,.2,1);
+}
 *{-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:#F6F8FB;color:#0F1F3D;font-family:'Inter',sans-serif;overflow-x:hidden}
+body{background:var(--bg-canvas);color:var(--navy-800);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.display{font-family:'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:-0.02em}
-::selection{background:#2563EB;color:#fff}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:#EEF2F7}
-::-webkit-scrollbar-thumb{background:#C3CFE2;border-radius:99px;border:2px solid #EEF2F7}
-::-webkit-scrollbar-thumb:hover{background:#94A3B8}
-.grad-text{background:linear-gradient(92deg,#2563EB 10%,#7C3AED 55%,#2563EB 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.grad-bg{background:linear-gradient(135deg,#2563EB 0%,#4F46E5 45%,#7C3AED 100%)}
-.grad-soft{background:linear-gradient(135deg,#EFF6FF 0%,#F5F3FF 60%,#EFF6FF 100%)}
-.grid-pattern{background-image:radial-gradient(circle at 1px 1px, rgba(37,99,235,0.12) 1px, transparent 0);background-size:28px 28px}
-.card{background:#fff;border:1px solid #E6EBF3;border-radius:20px;box-shadow:0 1px 3px rgba(15,31,61,.05),0 10px 30px -12px rgba(15,31,61,.10);transition:all .25s ease}
-.card-hover:hover{transform:translateY(-4px);box-shadow:0 4px 12px rgba(15,31,61,.07),0 20px 44px -14px rgba(37,99,235,.22);border-color:#CBD8F5}
-.btn-primary{background:linear-gradient(135deg,#2563EB,#4F46E5);color:#fff;box-shadow:0 8px 20px -6px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,255,.2);transition:all .2s}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px -6px rgba(37,99,235,.6)}
-.btn-primary:active{transform:translateY(0)}
-.btn-ghost{border:1px solid #E2E8F0;background:#fff;transition:all .2s}
-.btn-ghost:hover{border-color:#2563EB;color:#2563EB;background:#EFF6FF}
+::selection{background:var(--brand-600);color:#fff}
+:focus-visible{outline:2px solid var(--brand-600);outline-offset:2px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg-muted)}
+::-webkit-scrollbar-thumb{background:#C3CFE2;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--slate-400)}
+.grad-text{background:linear-gradient(95deg,#2563EB 10%,#7C3AED 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-bg{background:linear-gradient(135deg,#2563EB 0%,#4F46E5 55%,#7C3AED 100%)}
+.grad-soft{background:linear-gradient(135deg,#EFF6FF 0%,#F5F3FF 100%)}
+.grid-pattern{background-image:radial-gradient(circle at 1px 1px, rgba(37,99,235,0.10) 1px, transparent 0);background-size:28px 28px}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);transition:transform var(--transition-fast),box-shadow var(--transition-fast),border-color var(--transition-fast)}
+.card-hover:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#CBD8F5}
+.btn-primary{background:linear-gradient(135deg,#2563EB,#4F46E5);color:#fff;box-shadow:0 6px 16px -6px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.18);transition:transform var(--transition-fast),box-shadow var(--transition-fast),opacity var(--transition-fast)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 24px -6px rgba(37,99,235,.55)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-ghost{border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--navy-800);transition:all var(--transition-fast)}
+.btn-ghost:hover:not(:disabled){border-color:var(--brand-600);color:var(--brand-600);background:var(--brand-50)}
 .chip{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(28px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .floaty{animation:floaty 5s ease-in-out infinite}
 .floaty2{animation:floaty 7s ease-in-out infinite}
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
 .pulse-dot{animation:pulseDot 1.6s ease-in-out infinite}
 @keyframes scanMove{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 2px);opacity:0}}
-.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#2563EB,#8B5CF6,transparent);box-shadow:0 0 16px rgba(37,99,235,.6);animation:scanMove 1.8s ease-in-out infinite}
+.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#2563EB,#7C3AED,transparent);animation:scanMove 1.8s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 .shimmer{background:linear-gradient(90deg,#EDF1F7 25%,#F8FAFC 50%,#EDF1F7 75%);background-size:800px 100%;animation:shimmer 1.4s linear infinite}
-@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
-.typing span{width:7px;height:7px;border-radius:99px;background:#2563EB;display:inline-block;margin-right:4px;animation:typing 1.2s infinite}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.typing span{width:6px;height:6px;border-radius:99px;background:var(--brand-600);display:inline-block;margin-right:4px;animation:typing 1.2s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
-@keyframes fadeSlideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.fade-slide{animation:fadeSlideIn .4s ease both}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-slide{animation:fadeSlideIn .28s ease both}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
 .marquee-track:hover{animation-play-state:paused}
-.sidebar-link{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:600;color:#475569;transition:all .18s;border:1px solid transparent;cursor:pointer;white-space:nowrap}
-.sidebar-link:hover{background:#F1F5F9;color:#0F1F3D}
-.sidebar-link.active{background:linear-gradient(135deg,#EFF6FF,#F5F3FF);color:#1D4ED8;border-color:#DBEAFE;box-shadow:0 4px 12px -4px rgba(37,99,235,.25)}
+.sidebar-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 13px;border-radius:12px;font-size:13.5px;font-weight:600;color:#475569;transition:all var(--transition-fast);border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.sidebar-link:hover{background:#F1F5F9;color:var(--navy-800)}
+.sidebar-link.active{background:linear-gradient(135deg,#EFF6FF,#F5F3FF);color:var(--brand-700);border-color:var(--brand-100);box-shadow:0 2px 10px -4px rgba(37,99,235,.22)}
 .status-dot{width:8px;height:8px;border-radius:99px;display:inline-block}
 .timeline-line{position:absolute;left:19px;top:40px;bottom:-8px;width:2px;background:#E2E8F0}
 .timeline-item:last-child .timeline-line{display:none}
-input,textarea,select{outline:none}
-input:focus,textarea:focus,select:focus{border-color:#2563EB!important;box-shadow:0 0 0 4px rgba(37,99,235,.10)!important}
-.tab-btn{transition:all .2s}
+input,textarea,select{outline:none;transition:border-color var(--transition-fast),box-shadow var(--transition-fast)}
+input:focus,textarea:focus,select:focus{border-color:var(--brand-600)!important;box-shadow:var(--shadow-focus)!important}
+.tab-btn{transition:all var(--transition-fast)}
 .table-row-hover:hover{background:#F8FAFF!important}
-.drawer{transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.modal-bg{backdrop-filter:blur(6px)}
+.drawer{transition:transform .28s cubic-bezier(.16,1,.3,1)}
+.modal-bg{backdrop-filter:blur(5px)}
 .star{cursor:pointer;transition:transform .15s}
-.star:hover{transform:scale(1.2)}
-.progress-bar{height:8px;background:#EEF2F7;border-radius:99px;overflow:hidden}
-.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#8B5CF6);transition:width 1s cubic-bezier(.16,1,.3,1)}
+.star:hover{transform:scale(1.15)}
+.progress-bar{height:8px;background:var(--bg-muted);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#7C3AED);transition:width .6s cubic-bezier(.16,1,.3,1)}
 .kanban-col{min-width:280px}
-.toast-in{animation:fadeSlideIn .35s cubic-bezier(.16,1,.3,1) both}
-.heat-cell{transition:all .2s;cursor:default}
-.heat-cell:hover{transform:scale(1.05);z-index:2;box-shadow:0 8px 20px -6px rgba(0,0,0,.25)}
-.ai-step{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #EDF1F7;font-size:13px;font-weight:600;color:#475569}
+.toast-in{animation:fadeSlideIn .28s cubic-bezier(.16,1,.3,1) both}
+.heat-cell{transition:all var(--transition-fast);cursor:default}
+.ai-step{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-subtle);font-size:13px;font-weight:600;color:#475569}
 .ai-step.done{background:#F0FDF4;border-color:#BBF7D0;color:#15803D}
-.ai-step.active{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
-.toggle{width:44px;height:24px;border-radius:99px;background:#CBD5E1;position:relative;cursor:pointer;transition:all .2s;flex-shrink:0}
-.toggle.on{background:linear-gradient(135deg,#2563EB,#7C3AED)}
-.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:all .2s}
-.toggle.on::after{left:23px}
-.cmd-kbd{font-size:11px;background:#F1F5F9;border:1px solid #E2E8F0;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-weight:700;color:#64748B}
-.hero-blob{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.5;pointer-events:none}
+.ai-step.active{background:var(--brand-50);border-color:#BFDBFE;color:var(--brand-700)}
+.cmd-kbd{font-size:11px;background:#F1F5F9;border:1px solid #E2E8F0;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-weight:700;color:var(--slate-500)}
+.hero-blob{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.4;pointer-events:none}
 @media(max-width:1024px){.sidebar-desktop{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .stat-num{font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -448,22 +470,25 @@ input:focus,textarea:focus,select:focus{border-color:#2563EB!important;box-shado
         <button onclick="pickRole('student')" data-role="student" class="role-card border-2 rounded-2xl p-3.5 text-left transition bg-white"><div class="text-[20px]">🎓</div><div class="font-extrabold text-[13.5px] mt-1">Student</div><div class="text-[11.5px] text-slate-500 font-semibold">File & track</div></button>
         <button onclick="pickRole('staff')" data-role="staff" class="role-card border-2 rounded-2xl p-3.5 text-left transition bg-white"><div class="text-[20px]">🛠️</div><div class="font-extrabold text-[13.5px] mt-1">Staff</div><div class="text-[11.5px] text-slate-500 font-semibold">Resolve queue</div></button>
       </div>
-      <div class="card p-6 mt-4">
+      <form class="card p-6 mt-4" onsubmit="event.preventDefault();doLogin();" novalidate>
         <div id="authNameWrap" class="hidden mb-3">
-          <label class="text-[12.5px] font-bold text-slate-600">Full Name</label>
-          <input id="authName" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] font-medium mt-1.5" placeholder="Your full name"/>
+          <label for="authName" class="text-[12.5px] font-bold text-slate-600">Full Name</label>
+          <input id="authName" autocomplete="name" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] font-medium mt-1.5" placeholder="Your full name"/>
         </div>
-        <label class="text-[12.5px] font-bold text-slate-600">University Email</label>
-        <input id="authEmail" type="email" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] font-medium mt-1.5" placeholder="you@university.edu"/>
-        <label class="text-[12.5px] font-bold text-slate-600 mt-4 block">Password</label>
-        <input id="authPass" type="password" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] font-medium mt-1.5" placeholder="Minimum 8 characters"/>
-        <div id="authError" class="hidden mt-3 text-[12.5px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
-        <button onclick="doLogin()" id="loginBtn" class="btn-primary w-full rounded-xl py-3.5 font-bold text-[15px] mt-5">Sign in →</button>
+        <label for="authEmail" class="text-[12.5px] font-bold text-slate-600">University Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] font-medium mt-1.5" placeholder="you@university.edu"/>
+        <label for="authPass" class="text-[12.5px] font-bold text-slate-600 mt-4 block">Password</label>
+        <div class="relative mt-1.5">
+          <input id="authPass" type="password" autocomplete="current-password" required class="w-full border border-slate-200 rounded-xl pl-4 pr-16 py-3 text-[14px] font-medium" placeholder="Minimum 8 characters"/>
+          <button type="button" onclick="togglePassVis()" id="passVisBtn" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-bold text-slate-500 hover:text-brand-600 px-2 py-1">Show</button>
+        </div>
+        <div id="authError" role="alert" class="hidden mt-3 text-[12.5px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+        <button type="submit" id="loginBtn" class="btn-primary w-full rounded-xl py-3.5 font-bold text-[15px] mt-5">Sign in →</button>
         <div class="text-center mt-4 text-[13px] text-slate-600 font-medium">
           <span id="authSwitchText">New here?</span>
           <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn" class="text-brand-600 font-bold hover:underline ml-1">Create an account</button>
         </div>
-      </div>
+      </form>
       <p class="text-center text-[12.5px] text-slate-500 font-medium mt-5">Authenticated via FastAPI JWT &amp; salted scrypt password hashing.</p>
     </div>
   </div>
@@ -478,61 +503,61 @@ input:focus,textarea:focus,select:focus{border-color:#2563EB!important;box-shado
         <div class="w-10 h-10 rounded-xl grad-bg flex items-center justify-center shadow-lg shadow-blue-500/20"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8.5 12 14 22 8.5 12 3Z" fill="white"/><path d="M6 11.5V16c0 1.5 2.7 3.5 6 3.5s6-2 6-3.5v-4.5L12 14 6 11.5Z" fill="white" opacity=".85"/></svg></div>
         <div><div class="font-display font-extrabold text-[16px] leading-none">SmartCampus <span class="grad-text">AI</span></div><div id="roleLabelSide" class="text-[10.5px] font-bold tracking-[0.12em] text-slate-400 uppercase mt-1">Student Portal</div></div>
       </div>
-      <div class="flex-1 overflow-y-auto p-4 space-y-1" id="sidebarNav"></div>
-      <div class="p-4">
-        <div class="rounded-2xl grad-soft border border-brand-100 p-4">
-          <div class="flex items-center gap-2 text-[13px] font-extrabold"><span class="w-2 h-2 bg-emerald-500 rounded-full pulse-dot"></span> AI Engine Active</div>
-          <div class="text-[12px] text-slate-500 font-medium mt-1">Triage accuracy <b class="text-navy-900">94.2%</b> this week</div>
-          <div class="progress-bar mt-2.5"><div class="progress-fill" style="width:94%"></div></div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-1" id="sidebarNav" role="navigation" aria-label="Dashboard navigation"></div>
+      <div class="p-4 border-t border-slate-100">
+        <div class="rounded-2xl grad-soft border border-brand-100 p-3.5">
+          <div class="flex items-center gap-2 text-[12.5px] font-extrabold"><span class="w-2 h-2 bg-emerald-500 rounded-full pulse-dot"></span> AI Triage Engine</div>
+          <div class="text-[11.5px] text-slate-500 font-medium mt-1">PostgreSQL + RLS Secured</div>
         </div>
-        <div class="flex items-center gap-3 mt-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer" onclick="logout()">
-          <img id="sideAvatar" src="https://i.pravatar.cc/60?img=13" class="w-9 h-9 rounded-full ring-2 ring-brand-100"/>
-          <div class="flex-1 min-w-0"><div id="sideName" class="font-bold text-[13.5px] truncate">Aarav Sharma</div><div class="text-[11.5px] text-slate-500 font-semibold">Sign out →</div></div>
-        </div>
+        <button type="button" class="w-full flex items-center gap-3 mt-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer text-left" onclick="confirmLogout()" aria-label="Sign out">
+          <div id="sideAvatar" class="w-9 h-9 rounded-full grad-bg text-white font-extrabold text-[13px] flex items-center justify-center shrink-0">SC</div>
+          <div class="flex-1 min-w-0"><div id="sideName" class="font-bold text-[13.5px] truncate">Account</div><div class="text-[11.5px] text-slate-500 font-semibold">Sign out →</div></div>
+        </button>
       </div>
     </aside>
 
     <div class="flex-1 lg:ml-[264px] min-w-0">
       <!-- Topbar -->
-      <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
+      <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-slate-200/70">
         <div class="flex items-center gap-3 px-4 sm:px-6 lg:px-8 h-[72px]">
-          <button onclick="document.getElementById('mobileSidebar').classList.remove('-translate-x-full')" class="lg:hidden p-2.5 rounded-xl border border-slate-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1F3D" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-          <button onclick="toggleCmd(true)" class="hidden md:flex items-center gap-2.5 bg-slate-100/80 hover:bg-slate-100 border border-transparent rounded-xl px-4 py-2.5 text-[13.5px] font-semibold text-slate-500 w-[300px] transition">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Search complaints... <span class="cmd-kbd ml-auto">⌘K</span>
+          <button type="button" aria-label="Open navigation menu" onclick="document.getElementById('mobileSidebar').classList.remove('-translate-x-full')" class="lg:hidden p-2.5 rounded-xl border border-slate-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1F3D" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div id="pageBreadcrumb" class="hidden sm:flex items-center gap-2 text-[12.5px] font-semibold text-slate-500 mr-2 whitespace-nowrap"></div>
+          <button type="button" onclick="toggleCmd(true)" aria-label="Open quick search" class="hidden md:flex items-center gap-2.5 bg-slate-100/80 hover:bg-slate-100 border border-transparent rounded-xl px-3.5 py-2 text-[13px] font-semibold text-slate-500 w-[240px] transition">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Quick search... <span class="cmd-kbd ml-auto">⌘K</span>
           </button>
-          <button onclick="setTab('new')" id="topNewBtn" class="md:hidden btn-primary rounded-xl px-4 py-2.5 text-[13px] font-bold">+ New</button>
+          <button type="button" onclick="setTab('new')" id="topNewBtn" class="md:hidden btn-primary rounded-xl px-4 py-2 text-[13px] font-bold">+ New</button>
           <div class="ml-auto flex items-center gap-2.5">
-            <button onclick="openVoiceAssistant()" class="flex items-center gap-2 text-[13px] font-bold text-slate-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 rounded-xl px-3.5 py-2.5 transition shadow-sm">
+            <button type="button" onclick="openVoiceAssistant()" class="flex items-center gap-2 text-[13px] font-bold bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 rounded-xl px-3.5 py-2 transition shadow-sm">
               <span class="w-2 h-2 rounded-full bg-violet-600 animate-pulse"></span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
               <span class="hidden sm:inline">Voice Assistant</span>
             </button>
-            <button onclick="setTab('new')" id="topNewBtn2" class="hidden md:flex btn-primary rounded-xl px-5 py-2.5 text-[13.5px] font-bold items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg> New Complaint</button>
+            <button type="button" onclick="setTab('new')" id="topNewBtn2" class="hidden md:flex btn-primary rounded-xl px-4 py-2 text-[13px] font-bold items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg> New Complaint</button>
             <div class="relative">
-              <button onclick="document.getElementById('notifDrop').classList.toggle('hidden')" class="relative p-2.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition">
+              <button type="button" aria-label="Notifications" onclick="document.getElementById('notifDrop').classList.toggle('hidden')" class="relative p-2.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-                <span id="notifCount" class="absolute -top-1.5 -right-1.5 w-5 h-5 grad-bg text-white text-[10px] font-extrabold rounded-full flex items-center justify-center">4</span>
+                <span id="notifCount" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 grad-bg text-white text-[10px] font-extrabold rounded-full items-center justify-center">0</span>
               </button>
-              <div id="notifDrop" class="hidden absolute right-0 mt-2 w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
-                <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between"><span class="font-display font-bold text-[14px]">Notifications</span><button class="text-[12px] font-bold text-brand-600" onclick="markAllRead()">Mark all read</button></div>
+              <div id="notifDrop" class="hidden absolute right-0 mt-2 w-[340px] max-w-[calc(100vw-32px)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+                <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between"><span class="font-display font-bold text-[14px]">Recent Activity</span><button type="button" class="text-[12px] font-bold text-brand-600" onclick="markAllRead()">Mark read</button></div>
                 <div id="notifList" class="max-h-[340px] overflow-y-auto divide-y divide-slate-50"></div>
               </div>
             </div>
             <div class="flex items-center gap-2.5 pl-1">
-              <img id="topAvatar" src="https://i.pravatar.cc/60?img=13" class="w-9 h-9 rounded-full ring-2 ring-brand-100"/>
-              <div class="hidden sm:block"><div id="topName" class="font-bold text-[13.5px] leading-none">Aarav Sharma</div><div id="topRole" class="text-[11.5px] text-slate-500 font-semibold mt-1">Student • CSE</div></div>
+              <div id="topAvatar" class="w-9 h-9 rounded-full grad-bg text-white font-extrabold text-[13px] flex items-center justify-center shrink-0">SC</div>
+              <div class="hidden sm:block"><div id="topName" class="font-bold text-[13.5px] leading-none">Account</div><div id="topRole" class="text-[11.5px] text-slate-500 font-semibold mt-1">—</div></div>
             </div>
           </div>
         </div>
       </header>
 
       <!-- Mobile sidebar -->
-      <div id="mobileSidebar" class="fixed inset-0 z-50 lg:hidden -translate-x-full transition-transform duration-300">
+      <div id="mobileSidebar" class="fixed inset-0 z-50 lg:hidden -translate-x-full transition-transform duration-300" role="dialog" aria-modal="true" aria-label="Mobile navigation">
         <div class="absolute inset-0 bg-navy-900/50" onclick="document.getElementById('mobileSidebar').classList.add('-translate-x-full')"></div>
         <div class="relative w-[280px] h-full bg-white flex flex-col">
-          <div class="h-[72px] flex items-center gap-3 px-5 border-b border-slate-100"><div class="w-9 h-9 rounded-xl grad-bg flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8.5 12 14 22 8.5 12 3Z" fill="white"/></svg></div><div class="font-display font-extrabold">SmartCampus AI</div></div>
+          <div class="h-[72px] flex items-center justify-between px-5 border-b border-slate-100"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl grad-bg flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8.5 12 14 22 8.5 12 3Z" fill="white"/></svg></div><div class="font-display font-extrabold">SmartCampus AI</div></div><button type="button" aria-label="Close navigation" onclick="document.getElementById('mobileSidebar').classList.add('-translate-x-full')" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">✕</button></div>
           <div class="flex-1 overflow-y-auto p-4 space-y-1" id="sidebarNavMobile"></div>
-          <div class="p-4 border-t border-slate-100"><button onclick="logout()" class="w-full btn-ghost rounded-xl py-3 font-bold text-[14px]">Sign out</button></div>
+          <div class="p-4 border-t border-slate-100"><button type="button" onclick="confirmLogout()" class="w-full btn-ghost rounded-xl py-3 font-bold text-[14px]">Sign out</button></div>
         </div>
       </div>
 
@@ -592,35 +617,40 @@ const DEPARTMENTS = [
   {name:'Civil & Infrastructure', short:'Civil', open:14, sla:88, load:'High', color:'#78716C', icon:'🏗️'},
 ];
 
-function seedComplaints(){
-  return [
-    {id:'CMP-2026-0142', title:'No power in Block C Room 304, burning smell from switchboard', desc:'There is no power in Block C, Room 304 since last night. Lights and fans stopped working and there is a burning smell coming from the switchboard near the door. This feels unsafe, please send someone urgently.', category:'Electrical', department:'Electrical Maintenance', building:'Block C — Room 304', status:'In Progress', priority:'Critical', date:'2026-10-01 21:40', updated:'2h ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Rahul Verma', upvotes:14, aiSummary:'Power outage in Block C-304 with burning smell from switchboard — likely short-circuit. Immediate inspection required.', aiConf:98, sentiment:'Urgent', eta:'~6 hours', feedback:null, timeline:[['Submitted','2026-10-01 21:40','AI triaged as Critical • Electrical • routed to Electrical Maintenance'],['Under Review','2026-10-01 21:44','Auto-assigned to Rahul Verma (nearest available officer)'],['In Progress','2026-10-02 08:15','Technician dispatched. Switchboard isolated, replacement in progress.']]},
-    {id:'CMP-2026-0141', title:'WiFi completely down on Central Library 2nd floor', desc:'The WiFi in Central Library 2nd floor has been completely down since morning. None of us can access the portal for assignment submissions due today. Tried reconnecting multiple devices.', category:'Network & WiFi', department:'IT & Network Services', building:'Central Library — Floor 2', status:'Assigned', priority:'High', date:'2026-10-02 09:05', updated:'3h ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Priya Nair', upvotes:23, aiSummary:'Complete WiFi outage on Library Floor 2 blocking assignment submissions. Likely AP/controller failure.', aiConf:95, sentiment:'Frustrated', eta:'~4 hours', feedback:null, timeline:[['Submitted','2026-10-02 09:05','AI triaged as High • Network & WiFi • routed to IT & Network'],['Assigned','2026-10-02 09:31','Assigned to Priya Nair. 6 related reports merged.']]},
-    {id:'CMP-2026-0138', title:'Water leakage from washroom ceiling in Boys Hostel B', desc:'Continuous water leakage from the washroom ceiling on the 2nd floor of Boys Hostel B. Water is spreading into the corridor and it is becoming slippery and unsafe to walk.', category:'Plumbing', department:'Plumbing & Water', building:'Boys Hostel B — Floor 2', status:'Under Review', priority:'High', date:'2026-10-01 14:20', updated:'20h ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Suresh Kumar', upvotes:9, aiSummary:'Active ceiling leak in Hostel B washroom spreading to corridor — slip hazard. Requires plumbing inspection.', aiConf:93, sentiment:'Concerned', eta:'~1 day', feedback:null, timeline:[['Submitted','2026-10-01 14:20','AI triaged as High • Plumbing • routed to Plumbing & Water'],['Under Review','2026-10-01 16:02','Site photos requested. Officer reviewing.']]},
-    {id:'CMP-2026-0135', title:'Canteen food quality declined, found foreign object in meal', desc:'Found a small piece of plastic in the lunch thali at the main canteen today. Several students also complained about stale food this week. Needs hygiene inspection.', category:'Food & Canteen', department:'Food & Canteen', building:'Main Canteen', status:'Escalated', priority:'High', date:'2026-09-30 13:10', updated:'1d ago', student:'Sneha Patel', sid:'STU-2024-0921', assignee:'Kavita Rao', upvotes:41, aiSummary:'Food safety incident at Main Canteen — foreign object in meal + multiple stale-food reports. Hygiene audit recommended.', aiConf:91, sentiment:'Angry', eta:'~2 days', feedback:null, timeline:[['Submitted','2026-09-30 13:10','AI triaged as High • Food & Canteen'],['Under Review','2026-09-30 15:00','Vendor notified. Samples collected.'],['Escalated','2026-10-01 10:20','Escalated to Admin — 4 similar reports in 7 days.']]},
-    {id:'CMP-2026-0131', title:'Street lights not working near parking lot, unsafe at night', desc:'All street lights near the north parking lot have been off for three days. It is completely dark after 7pm and feels very unsafe walking back to the hostel.', category:'Security', department:'Campus Security', building:'North Parking Lot', status:'In Progress', priority:'High', date:'2026-09-29 20:45', updated:'2d ago', student:'Rohan Das', sid:'STU-2023-1102', assignee:'Vikram Singh', upvotes:32, aiSummary:'Street-light outage at North Parking creating night safety risk. Joint Electrical + Security action needed.', aiConf:89, sentiment:'Worried', eta:'~2 days', feedback:null, timeline:[['Submitted','2026-09-29 20:45','AI triaged as High • Security'],['In Progress','2026-09-30 11:00','Temporary patrols added. Electrical team replacing fixtures.']]},
-    {id:'CMP-2026-0129', title:'Ceiling fan wobbling dangerously in Girls Hostel A Room 204', desc:'The ceiling fan in Room 204 Girls Hostel A is making a loud grinding noise and wobbling dangerously. We have switched it off fearing it may fall.', category:'Electrical', department:'Electrical Maintenance', building:'Girls Hostel A — Room 204', status:'Resolved', priority:'High', date:'2026-09-28 11:30', updated:'3d ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Rahul Verma', upvotes:7, aiSummary:'Faulty ceiling fan with fall risk in Hostel A-204. Replacement recommended.', aiConf:96, sentiment:'Scared', eta:'Done', feedback:5, timeline:[['Submitted','2026-09-28 11:30','AI triaged as High • Electrical'],['In Progress','2026-09-28 14:00','Technician visit done.'],['Resolved','2026-09-29 10:15','Fan replaced & tested. Awaiting student confirmation.']]},
-    {id:'CMP-2026-0126', title:'Garbage not collected for 4 days behind Block A', desc:'Garbage bins behind Block A are overflowing for the last 4 days. Bad smell is spreading to classrooms and there are stray dogs gathering around.', category:'Cleanliness', department:'Housekeeping', building:'Block A — Rear', status:'Resolved', priority:'Medium', date:'2026-09-27 08:15', updated:'4d ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Meena Joshi', upvotes:18, aiSummary:'Overflowing waste behind Block A for 4 days — odor + stray animal risk. Extra pickup scheduled.', aiConf:92, sentiment:'Annoyed', eta:'Done', feedback:4, timeline:[['Submitted','2026-09-27 08:15','AI triaged as Medium • Cleanliness'],['Resolved','2026-09-28 09:40','Waste cleared. Daily pickup reinstated.']]},
-    {id:'CMP-2026-0122', title:'Projector not working in Seminar Hall 2 before symposium', desc:'The projector in Seminar Hall 2 shows no display. HDMI and wireless both fail. We have an inter-college symposium tomorrow morning, need this fixed today.', category:'IT Support', department:'IT & Network Services', building:'Seminar Hall 2', status:'In Progress', priority:'High', date:'2026-09-26 16:00', updated:'5d ago', student:'Ishaan Rao', sid:'STU-2022-0711', assignee:'Priya Nair', upvotes:5, aiSummary:'AV failure in Seminar Hall 2 ahead of symposium — likely lamp/HDMI matrix issue. Spare unit advised.', aiConf:88, sentiment:'Stressed', eta:'~5 hours', feedback:null, timeline:[['Submitted','2026-09-26 16:00','AI triaged as High • IT Support'],['In Progress','2026-09-27 09:00','AV technician on site. Backup projector arranged.']]},
-    {id:'CMP-2026-0119', title:'College bus Route 7 consistently 30 mins late', desc:'Route 7 morning bus has been 25-30 minutes late every day this week. Students are missing first-period attendance. Driver says route changed without notice.', category:'Transport', department:'Transport Cell', building:'Route 7 — City Loop', status:'Under Review', priority:'Medium', date:'2026-09-25 09:30', updated:'6d ago', student:'Divya Menon', sid:'STU-2024-1130', assignee:'Arun Pillai', upvotes:27, aiSummary:'Chronic 30-min delay on Route 7 affecting attendance. Route/timetable review needed.', aiConf:87, sentiment:'Frustrated', eta:'~3 days', feedback:null, timeline:[['Submitted','2026-09-25 09:30','AI triaged as Medium • Transport'],['Under Review','2026-09-26 12:00','GPS logs pulled. Transport committee reviewing.']]},
-    {id:'CMP-2026-0115', title:'Library AC not working, extremely hot on 3rd floor', desc:'Air conditioning on the 3rd floor of the library has not been working for two days. It is extremely hot and difficult to study with full occupancy.', category:'Civil & Infrastructure', department:'Civil & Infrastructure', building:'Central Library — Floor 3', status:'Assigned', priority:'Medium', date:'2026-09-24 12:00', updated:'1w ago', student:'Karan Malhotra', sid:'STU-2023-1455', assignee:'Deepak Yadav', upvotes:15, aiSummary:'HVAC failure on Library Floor 3 during peak study hours. Compressor service required.', aiConf:90, sentiment:'Uncomfortable', eta:'~2 days', feedback:null, timeline:[['Submitted','2026-09-24 12:00','AI triaged as Medium • Civil'],['Assigned','2026-09-24 17:30','HVAC vendor assigned. Parts ordered.']]},
-    {id:'CMP-2026-0110', title:'Broken tiles and seepage in Chemistry Lab 3', desc:'Floor tiles near the sink in Chemistry Lab 3 are broken and there is water seepage on the wall. Risky during practicals with chemicals around.', category:'Civil & Infrastructure', department:'Civil & Infrastructure', building:'Science Block — Chem Lab 3', status:'Submitted', priority:'Medium', date:'2026-09-23 10:20', updated:'1w ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Unassigned', upvotes:4, aiSummary:'Broken tiles + seepage in Chem Lab 3 near chemical area. Safety repair flagged.', aiConf:86, sentiment:'Concerned', eta:'~4 days', feedback:null, timeline:[['Submitted','2026-09-23 10:20','AI triaged as Medium • Civil • awaiting assignment']]},
-    {id:'CMP-2026-0108', title:' hostel mess dinner timing too early, request extension', desc:'Mess dinner ends at 7:30pm which is too early for students with evening labs till 7pm. Request to extend dinner timing till 8:30pm.', category:'Hostel', department:'Hostel Office', building:'Boys Hostel B — Mess', status:'Closed', priority:'Low', date:'2026-09-20 19:00', updated:'1w ago', student:'Aarav Sharma', sid:'STU-2023-1847', assignee:'Hostel Warden', upvotes:52, aiSummary:'Policy request to extend mess dinner timing for evening-lab students. Approved with conditions.', aiConf:84, sentiment:'Polite', eta:'Done', feedback:5, timeline:[['Submitted','2026-09-20 19:00','AI triaged as Low • Hostel'],['Resolved','2026-09-25 18:00','Approved: dinner extended till 8:15pm on weekdays.'],['Closed','2026-09-26 09:00','Confirmed by 40+ students.']]},
-    {id:'CMP-2026-0104', title:'Drinking water taps dry on 1st floor of Block B', desc:'All drinking water taps on the 1st floor of Block B have been dry since yesterday. Students have to go to other floors between classes.', category:'Plumbing', department:'Plumbing & Water', building:'Block B — Floor 1', status:'Resolved', priority:'Medium', date:'2026-09-18 11:00', updated:'2w ago', student:'Sneha Patel', sid:'STU-2024-0921', assignee:'Suresh Kumar', upvotes:11, aiSummary:'Dry drinking-water taps on Block B Floor 1 — likely valve/pump issue. Resolved via line repair.', aiConf:91, sentiment:'Inconvenienced', eta:'Done', feedback:4, timeline:[['Submitted','2026-09-18 11:00','AI triaged as Medium • Plumbing'],['Resolved','2026-09-19 13:00','Pipe valve repaired. Water restored.']]},
-    {id:'CMP-2026-0099', title:'Request: more power sockets in reading hall', desc:'The reading hall has only 6 working power sockets for 80+ seats. Students cannot charge laptops during long study hours. Please add more charging points.', category:'Electrical', department:'Electrical Maintenance', building:'Reading Hall', status:'Closed', priority:'Low', date:'2026-09-15 15:30', updated:'2w ago', student:'Rohan Das', sid:'STU-2023-1102', assignee:'Rahul Verma', upvotes:63, aiSummary:'Capacity request: additional charging points in reading hall. Approved as minor upgrade.', aiConf:82, sentiment:'Suggestive', eta:'Done', feedback:5, timeline:[['Submitted','2026-09-15 15:30','AI triaged as Low • Electrical'],['Resolved','2026-09-22 17:00','12 new sockets installed.'],['Closed','2026-09-23 09:00','Verified by students.']]},
-  ];
-}
-
-const USERS = {
-  student:{name:'Aarav Sharma', email:'aarav.sharma@northbridge.edu', detail:'Student • B.Tech CSE, 3rd Year', id:'STU-2023-1847', avatar:'https://i.pravatar.cc/80?img=13'},
-  staff:{name:'Rahul Verma', email:'rahul.verma@northbridge.edu', detail:'Officer • Electrical Maintenance', id:'STF-2019-042', avatar:'https://i.pravatar.cc/80?img=12'},
-  admin:{name:'Dr. Meera Nair', email:'meera.nair@northbridge.edu', detail:'Dean of Operations • Admin', id:'ADM-2015-003', avatar:'https://i.pravatar.cc/80?img=32'},
-};
-
 // ---------- State ----------
-let state = { user:null, role:'student', tab:'overview', complaints: seedComplaints(), notifRead:false, filterStatus:'All', filterPriority:'All', search:'', staffFilter:'all', adminRange:'30d', selectedTrack:null, lastAI:null, formDraft:{title:'',desc:'',building:'',room:''} };
+let state = {
+  user: null,
+  role: 'student',
+  tab: 'overview',
+  complaints: [],
+  loading: false,
+  apiError: null,
+  submitting: false,
+  notifRead: false,
+  filterStatus: 'All',
+  filterPriority: 'All',
+  sortBy: 'newest',
+  page: 1,
+  pageSize: 8,
+  search: '',
+  staffFilter: 'all',
+  selectedTrack: null,
+  lastAI: null,
+  formDraft: {title:'', desc:'', building:'Block A', room:''}
+};
 let charts = {};
 let selectedRole = 'student';
+function initials(name){
+  const parts = String(name||'SC').trim().split(/\s+/);
+  return ((parts[0]?.[0]||'') + (parts[1]?.[0]||'')).toUpperCase() || 'SC';
+}
+function togglePassVis(){
+  const inp = $('authPass'), btn = $('passVisBtn');
+  if(!inp||!btn) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Hide' : 'Show';
+}
 
 // ---------- Utils ----------
 const $ = id => document.getElementById(id);
@@ -781,41 +811,70 @@ async function doLogin(){
 }
 async function loginWithServerUser(user){
   state.role = user.role;
-  state.user = {name: user.name, detail: user.email, avatar: 'https://i.pravatar.cc/80?u='+encodeURIComponent(user.email)};
+  state.user = {id: user.id, name: user.name, detail: user.email, sid: user.student_id || user.id};
   state.tab = 'overview';
+  state.page = 1;
+  state.filterStatus = 'All';
+  state.filterPriority = 'All';
+  state.search = '';
   $('sideName').textContent = state.user.name;
   $('topName').textContent = state.user.name;
-  $('sideAvatar').src = state.user.avatar;
-  $('topAvatar').src = state.user.avatar;
+  $('sideAvatar').textContent = initials(state.user.name);
+  $('topAvatar').textContent = initials(state.user.name);
   $('roleLabelSide').textContent = user.role==='student'?'Student Portal':user.role==='staff'?'Staff Console':'Admin Suite';
   $('topRole').textContent = state.user.detail;
   $('topNewBtn2').style.display = user.role==='student'?'flex':'none';
   $('topNewBtn').style.display = user.role==='student'?'block':'none';
+  buildSidebar();
+  showView('dashView');
+  renderTab();
   await refreshComplaintsFromApi();
-  renderNotifs(); buildSidebar(); showView('dashView'); renderTab();
-  toast(`Welcome, ${state.user.name.split(' ')[0]}!`, 'Connected to FastAPI backend.', 'info');
+  renderNotifs(); buildSidebar(); renderTab();
+  toast(`Welcome, ${state.user.name.split(' ')[0]}!`, 'Connected to FastAPI + PostgreSQL.', 'info');
 }
 async function refreshComplaintsFromApi(){
+  state.loading = true;
+  state.apiError = null;
   try {
-    const res = await fetch('/api/v1/complaints', {headers: authHeaders()});
+    const res = await fetch('/api/v1/complaints?limit=200', {headers: authHeaders()});
     if(res.status === 401){
       handleSessionExpired();
       return;
     }
-    if(res.ok){
-      const rows = await res.json();
-      state.complaints = rows.map(r => ({
-        id: r.id, title: r.title, desc: r.description, category: r.category,
-        department: r.department, building: r.building + (r.room ? ' — ' + r.room : ''),
-        status: r.status, priority: r.priority, date: (r.created_at||'').slice(0,16).replace('T',' '),
-        updated: 'Synced', student: r.student_name, sid: r.student_id,
-        assignee: r.assignee_name || 'Unassigned', upvotes: r.upvotes || 0,
-        aiSummary: r.ai_summary || r.title, aiConf: r.ai_confidence || 80,
-        sentiment: r.sentiment || 'Neutral', eta: r.predicted_eta || '24 hours',
-        feedback: null, timeline: (r.timeline||[]).map(t => [t.title, (t.created_at||'').slice(0,16).replace('T',' '), t.description])
-      }));
+    if(!res.ok){
+      const errData = await res.json().catch(()=>({}));
+      throw new Error(errData.detail || `Server returned ${res.status}`);
     }
-  } catch {}
+    const rows = await res.json();
+    state.complaints = rows.map(r => ({
+      id: r.id, title: r.title, desc: r.description, category: r.category,
+      department: r.department, building: r.building + (r.room ? ' — ' + r.room : ''),
+      status: r.status, priority: r.priority, date: (r.created_at||'').slice(0,16).replace('T',' '),
+      createdTs: Date.parse(r.created_at||'') || 0,
+      updated: (r.updated_at||r.created_at||'').slice(0,10) || 'Synced',
+      student: r.student_name, sid: r.student_id,
+      assignee: r.assignee_name || 'Unassigned', upvotes: r.upvotes || 0,
+      aiSummary: r.ai_summary || r.title, aiConf: r.ai_confidence || 80,
+      sentiment: r.sentiment || 'Neutral', eta: r.predicted_eta || '24 hours',
+      feedback: null, timeline: (r.timeline||[]).map(t => [t.title, (t.created_at||'').slice(0,16).replace('T',' '), t.description])
+    }));
+  } catch (e) {
+    state.apiError = e.message || 'Could not load complaints from server.';
+  } finally {
+    state.loading = false;
+  }
+}
+function confirmLogout(){
+  $('confirmModal').classList.remove('hidden');$('confirmModal').classList.add('flex');
+  $('confirmContent').innerHTML = `
+    <div class="p-6">
+      <div class="font-display font-extrabold text-[18px]">Sign out of SmartCampus AI?</div>
+      <p class="text-[13.5px] text-slate-500 font-medium mt-1.5">Your current session token will be revoked on the server.</p>
+      <div class="flex gap-3 mt-5">
+        <button type="button" onclick="closeConfirm()" class="flex-1 btn-ghost rounded-xl py-2.5 font-bold text-[13.5px]">Cancel</button>
+        <button type="button" onclick="closeConfirm();logout()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white rounded-xl py-2.5 font-bold text-[13.5px] transition">Sign out</button>
+      </div>
+    </div>`;
 }
 function handleSessionExpired(){
   sessionStorage.removeItem('sc_token');
@@ -845,47 +904,50 @@ async function logout(){
    SIDEBAR
 ================================================================== */
 const NAVS = {
-  student:[['overview','Overview',IC.grid],['my','My Complaints',IC.list],['new','New Complaint',IC.plus],['track','Track Status',IC.track],['feedback','Feedback',IC.star]],
-  staff:[['overview','Command Queue',IC.grid],['inbox','Smart Inbox',IC.inbox],['urgent','Urgent Attention',IC.bell],['performance','My Performance',IC.chart]],
-  admin:[['overview','Campus Overview',IC.grid],['analytics','Analytics & Insights',IC.chart],['departments','Departments',IC.dept],['users','Users & Roles',IC.users],['reports','Reports & Audit',IC.list]],
+  student:[['overview','Overview',IC.grid],['my','My Complaints',IC.list],['new','New Complaint',IC.plus],['track','Track Status',IC.track]],
+  staff:[['overview','Command Queue',IC.grid],['inbox','Smart Inbox',IC.inbox],['urgent','Urgent Attention',IC.bell]],
+  admin:[['overview','Campus Overview',IC.grid],['inbox','All Complaints',IC.inbox],['departments','Departments',IC.dept]],
 };
-function buildSidebar(){
-  const items = NAVS[state.role];
-  const html = items.map(([k,l,ic])=>`<div class="sidebar-link ${state.tab===k?'active':''}" onclick="setTab('${k}')"><span class="${state.tab===k?'text-brand-600':'text-slate-400'}">${ic}</span>${l}${k==='urgent'?'<span class="ml-auto bg-rose-500 text-white text-[10px] font-extrabold rounded-full px-2 py-0.5">3</span>':''}</div>`).join('')
-    + `<div class="pt-3 mt-3 border-t border-slate-100"><div class="text-[10.5px] font-extrabold tracking-[0.12em] text-slate-400 uppercase px-3 mb-2">Workspace</div>
-    <div class="sidebar-link" onclick="toggleCmd(true)"><span class="text-slate-400">${IC.list}</span>Quick Search <span class="cmd-kbd ml-auto">⌘K</span></div>
-    <div class="sidebar-link" onclick="toast('Settings','Workspace settings opening soon in this demo.','info')"><span class="text-slate-400">${IC.gear}</span>Settings</div></div>`;
-  $('sidebarNav').innerHTML=html; $('sidebarNavMobile').innerHTML=html;
+function updateBreadcrumb(){
+  const bc = $('pageBreadcrumb');
+  if(!bc) return;
+  const items = NAVS[state.role] || NAVS.student;
+  const current = items.find(x=>x[0]===state.tab)?.[1] || 'Overview';
+  const roleName = state.role==='student'?'Student':state.role==='staff'?'Staff':'Admin';
+  bc.innerHTML = `<span>${roleName}</span><span class="text-slate-300">/</span><span class="text-navy-800 font-bold">${current}</span>`;
 }
-function setTab(t){state.tab=t;buildSidebar();document.getElementById('mobileSidebar').classList.add('-translate-x-full');renderTab();document.querySelector('#dashView main').scrollTop=0;window.scrollTo({top:0,behavior:'smooth'});}
+function buildSidebar(){
+  const items = NAVS[state.role] || NAVS.student;
+  const urgentCount = state.complaints.filter(c=>c.priority==='Critical'||c.status==='Escalated').length;
+  const html = items.map(([k,l,ic])=>`<button type="button" class="sidebar-link ${state.tab===k?'active':''}" onclick="setTab('${k}')"><span class="${state.tab===k?'text-brand-600':'text-slate-400'}">${ic}</span>${l}${(k==='urgent'&&urgentCount)?`<span class="ml-auto bg-rose-500 text-white text-[10px] font-extrabold rounded-full px-2 py-0.5">${urgentCount}</span>`:''}</button>`).join('')
+    + `<div class="pt-3 mt-3 border-t border-slate-100"><div class="text-[10.5px] font-extrabold tracking-[0.12em] text-slate-400 uppercase px-3 mb-2">Workspace</div>
+    <button type="button" class="sidebar-link" onclick="toggleCmd(true)"><span class="text-slate-400">${IC.list}</span>Quick Search <span class="cmd-kbd ml-auto">⌘K</span></button>
+    <button type="button" class="sidebar-link" onclick="refreshComplaintsFromApi().then(()=>{renderNotifs();buildSidebar();renderTab();toast('Synced','Latest data loaded from server.','info');})"><span class="text-slate-400">${IC.spark}</span>Refresh Data</button></div>`;
+  $('sidebarNav').innerHTML=html; $('sidebarNavMobile').innerHTML=html;
+  updateBreadcrumb();
+}
+function setTab(t){state.tab=t;state.page=1;buildSidebar();document.getElementById('mobileSidebar').classList.add('-translate-x-full');renderTab();document.querySelector('#dashView main').scrollTop=0;window.scrollTo({top:0,behavior:'smooth'});}
 
 /* ==================================================================
    NOTIFICATIONS
 ================================================================== */
-function seedNotifs(){
-  if(state.role==='student')return [
-    {t:'AI triage complete', d:'CMP-2026-0142 marked Critical • Electrician dispatched', time:'2h ago', c:'#E11D48'},
-    {t:'Status update', d:'CMP-2026-0141 assigned to Priya Nair (IT & Network)', time:'3h ago', c:'#2563EB'},
-    {t:'Feedback requested', d:'CMP-2026-0126 resolved — please rate your experience', time:'1d ago', c:'#059669'},
-    {t:'Duplicate merged', d:'Your WiFi report was linked with 5 similar reports', time:'1d ago', c:'#7C3AED'},
-  ];
-  if(state.role==='staff')return [
-    {t:'Critical assigned', d:'CMP-2026-0142 — Block C power outage with burning smell', time:'2h ago', c:'#E11D48'},
-    {t:'SLA warning', d:'CMP-2026-0122 breaches SLA in 5 hours', time:'4h ago', c:'#D97706'},
-    {t:'New in queue', d:'3 new electrical complaints routed to you', time:'6h ago', c:'#2563EB'},
-    {t:'Kudos received', d:'Student rated your resolution 5 stars', time:'1d ago', c:'#059669'},
-  ];
-  return [
-    {t:'Anomaly detected', d:'Food complaints +180% this week at Main Canteen', time:'1h ago', c:'#E11D48'},
-    {t:'SLA report ready', d:'September campus SLA compliance: 93.4%', time:'5h ago', c:'#2563EB'},
-    {t:'Escalation', d:'CMP-2026-0135 escalated — needs admin review', time:'1d ago', c:'#D97706'},
-    {t:'Department alert', d:'IT & Network load is High — consider rebalancing', time:'1d ago', c:'#7C3AED'},
-  ];
+function buildNotifs(){
+  return state.complaints.slice(0,5).map(c=>({
+    id: c.id,
+    t: `${c.id} • ${c.status}`,
+    d: c.title,
+    time: c.date || c.updated,
+    c: c.priority==='Critical'?'#E11D48':c.status==='Resolved'?'#059669':'#2563EB'
+  }));
 }
 function renderNotifs(){
-  const n = seedNotifs();
-  $('notifCount').textContent=n.length; $('notifCount').style.display = state.notifRead?'none':'flex';
-  $('notifList').innerHTML = n.map(x=>`<div class="px-5 py-3.5 flex gap-3 hover:bg-slate-50 transition cursor-pointer"><div class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:${x.c}"></div><div class="min-w-0"><div class="font-bold text-[13px]">${esc(x.t)}</div><div class="text-[12.5px] text-slate-500 font-medium">${esc(x.d)}</div><div class="text-[11px] text-slate-400 font-bold mt-1">${x.time}</div></div></div>`).join('');
+  const n = buildNotifs();
+  const badge = $('notifCount');
+  badge.textContent = n.length;
+  badge.style.display = (state.notifRead || !n.length) ? 'none' : 'flex';
+  $('notifList').innerHTML = n.length
+    ? n.map(x=>`<div onclick="openDetail('${x.id}');$('notifDrop').classList.add('hidden')" class="px-5 py-3.5 flex gap-3 hover:bg-slate-50 transition cursor-pointer"><div class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:${x.c}"></div><div class="min-w-0"><div class="font-bold text-[13px]">${esc(x.t)}</div><div class="text-[12.5px] text-slate-500 font-medium truncate">${esc(x.d)}</div><div class="text-[11px] text-slate-400 font-bold mt-1">${esc(x.time)}</div></div></div>`).join('')
+    : '<div class="px-5 py-8 text-center text-[13px] font-medium text-slate-400">No recent activity yet.</div>';
 }
 function markAllRead(){state.notifRead=true;renderNotifs();toast('All caught up','All notifications marked as read.');}
 
@@ -911,88 +973,120 @@ function cmdSearch(q){
 function renderTab(){
   destroyCharts();
   const c = $('dashContent');
+  if(state.loading){
+    c.innerHTML = `<div class="space-y-4 fade-slide"><div class="h-10 w-64 shimmer rounded-xl"></div><div class="grid grid-cols-2 lg:grid-cols-4 gap-4">${[1,2,3,4].map(()=>'<div class="h-32 shimmer rounded-2xl"></div>').join('')}</div><div class="h-72 shimmer rounded-2xl"></div></div>`;
+    return;
+  }
+  if(state.apiError){
+    c.innerHTML = `<div class="card p-10 text-center fade-slide"><div class="text-[30px]">⚠️</div><div class="font-display font-extrabold text-[18px] mt-2">Unable to load complaints</div><p class="text-[13.5px] text-slate-500 font-medium mt-1">${esc(state.apiError)}</p><button type="button" onclick="refreshComplaintsFromApi().then(()=>{renderNotifs();buildSidebar();renderTab();})" class="btn-primary rounded-xl px-5 py-2.5 text-[13.5px] font-bold mt-4">Retry</button></div>`;
+    return;
+  }
   if(state.role==='student'){
     if(state.tab==='overview')c.innerHTML=studentOverview();
     else if(state.tab==='my')c.innerHTML=studentMy();
     else if(state.tab==='new'){c.innerHTML=studentNew();initNewForm();}
     else if(state.tab==='track')c.innerHTML=studentTrack();
-    else if(state.tab==='feedback')c.innerHTML=studentFeedback();
+    else c.innerHTML=studentOverview();
   }else if(state.role==='staff'){
     if(state.tab==='overview')c.innerHTML=staffOverview();
     else if(state.tab==='inbox')c.innerHTML=staffInbox();
     else if(state.tab==='urgent')c.innerHTML=staffUrgent();
-    else if(state.tab==='performance'){c.innerHTML=staffPerf();initStaffPerfCharts();}
+    else c.innerHTML=staffOverview();
   }else{
     if(state.tab==='overview'){c.innerHTML=adminOverview();initAdminCharts();}
-    else if(state.tab==='analytics'){c.innerHTML=adminAnalytics();initAnalyticsCharts();}
+    else if(state.tab==='inbox')c.innerHTML=staffInbox();
     else if(state.tab==='departments')c.innerHTML=adminDepts();
-    else if(state.tab==='users')c.innerHTML=adminUsers();
-    else if(state.tab==='reports')c.innerHTML=adminReports();
+    else{c.innerHTML=adminOverview();initAdminCharts();}
   }
   if(state.role==='student'&&state.tab==='overview')initStudentMiniCharts();
   c.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 }
 
 /* ==================================================================
-   STUDENT VIEWS
+   STUDENT VIEWS (100% Real API Data)
 ================================================================== */
-function myComplaints(){return state.complaints.filter(c=>c.student==='Aarav Sharma');}
+function myComplaints(){return state.complaints;}
 function studentOverview(){
-  const mine=myComplaints();
-  const total=mine.length, inprog=mine.filter(c=>['Submitted','Under Review','Assigned','In Progress','Escalated'].includes(c.status)).length;
-  const resolved=mine.filter(c=>['Resolved','Closed'].includes(c.status)).length;
-  const recent=[...state.complaints].filter(c=>c.student==='Aarav Sharma').slice(0,5);
+  const mine = myComplaints();
+  const total = mine.length;
+  const active = mine.filter(c=>['Under Review','Assigned','In Progress','Escalated'].includes(c.status)).length;
+  const resolved = mine.filter(c=>['Resolved','Closed'].includes(c.status)).length;
+  const pending = mine.filter(c=>c.status==='Submitted').length;
+  const recent = mine.slice(0,5);
+  const firstName = esc((state.user?.name||'Student').split(' ')[0]);
   return `
   <div class="flex flex-col lg:flex-row lg:items-center gap-4 mb-6 fade-slide">
-    <div><h1 class="display font-extrabold text-[26px] sm:text-[30px]">Good morning, Aarav 👋</h1><p class="text-slate-500 text-[14px] font-medium mt-1">Here's what's happening with your campus requests today.</p></div>
-    <div class="lg:ml-auto flex gap-2.5"><button onclick="setTab('track')" class="btn-ghost rounded-xl px-5 py-3 font-bold text-[13.5px]">Track Request</button><button onclick="setTab('new')" class="btn-primary rounded-xl px-5 py-3 font-bold text-[13.5px]">+ New Complaint</button></div>
+    <div><h1 class="display font-extrabold text-[26px] sm:text-[30px]">Welcome back, ${firstName}</h1><p class="text-slate-500 text-[14px] font-medium mt-1">Track your campus requests and submit new issues with AI triage.</p></div>
+    <div class="lg:ml-auto flex gap-2.5"><button type="button" onclick="setTab('track')" class="btn-ghost rounded-xl px-5 py-2.5 font-bold text-[13.5px]">Track Request</button><button type="button" onclick="setTab('new')" class="btn-primary rounded-xl px-5 py-2.5 font-bold text-[13.5px]">+ New Complaint</button></div>
   </div>
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 fade-slide">
-    ${[['Total Complaints',total,'All time submissions','📋','#2563EB','bg-brand-50'],['In Progress',inprog,'Being actively worked on','⚙️','#D97706','bg-amber-50'],['Resolved',resolved,'Fixed & verified','✅','#059669','bg-emerald-50'],['Avg. Response','4.2h','AI-routed median','⚡','#7C3AED','bg-violet-50']].map(s=>`
-    <div class="card p-5 card-hover"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl ${s[5]} flex items-center justify-center text-[18px]">${s[3]}</div><span class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 rounded-full px-2 py-0.5">▲ 12%</span></div><div class="stat-num font-display font-extrabold text-[30px] mt-3">${s[1]}</div><div class="font-bold text-[13.5px]">${s[0]}</div><div class="text-[12px] text-slate-500 font-medium">${s[2]}</div></div>`).join('')}
-  </div>
-  <div class="card mt-5 p-5 lg:p-6 !border-brand-200 grad-soft flex flex-col lg:flex-row items-start lg:items-center gap-4 fade-slide">
-    <div class="w-12 h-12 rounded-2xl grad-bg flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg></div>
-    <div class="flex-1"><div class="font-display font-extrabold text-[16px]">✦ AI Insight: Your Block C power issue is being prioritized</div><p class="text-slate-600 text-[13.5px] mt-1">Our engine detected <b>2 linked outages</b> in Block C and merged them into one work order. Technician is on-site — expected fix within <b>6 hours</b>. We'll notify you at each step.</p></div>
-    <button onclick="openDetail('CMP-2026-0142')" class="btn-primary rounded-xl px-5 py-2.5 font-bold text-[13px] shrink-0">View Live Status</button>
+    ${[['Total Submitted',total,'Your logged requests','📋','bg-brand-50'],['Active',active,'Assigned or in progress','⚙️','bg-amber-50'],['Resolved',resolved,'Completed requests','✅','bg-emerald-50'],['Pending Review',pending,'Awaiting triage/assignment','⏳','bg-violet-50']].map(s=>`
+    <div class="card p-5 card-hover"><div class="w-10 h-10 rounded-xl ${s[4]} flex items-center justify-center text-[18px]">${s[3]}</div><div class="stat-num font-display font-extrabold text-[30px] mt-3">${s[1]}</div><div class="font-bold text-[13.5px]">${s[0]}</div><div class="text-[12px] text-slate-500 font-medium">${s[2]}</div></div>`).join('')}
   </div>
   <div class="grid lg:grid-cols-3 gap-5 mt-5">
     <div class="lg:col-span-2 card p-0 overflow-hidden fade-slide">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100"><div class="font-display font-bold text-[16px]">Recent Complaints</div><button onclick="setTab('my')" class="text-[13px] font-bold text-brand-600 hover:underline">View all →</button></div>
-      <div class="overflow-x-auto"><table class="w-full text-left min-w-[560px]">
-        <thead><tr class="text-[11px] font-extrabold tracking-wider text-slate-400 uppercase border-b border-slate-100"><th class="px-6 py-3">Complaint</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Priority</th><th class="px-6 py-3 text-right">Updated</th></tr></thead>
-        <tbody>${recent.map(c=>`<tr onclick="openDetail('${c.id}')" class="border-b border-slate-50 table-row-hover cursor-pointer transition"><td class="px-6 py-3.5"><div class="flex items-center gap-3"><span class="text-[20px]">${catIcon(c.category)}</span><div class="min-w-0"><div class="font-bold text-[13.5px] truncate max-w-[260px]">${esc(c.title)}</div><div class="text-[11.5px] text-slate-500 font-semibold">${c.id} • ${c.category}</div></div></div></td><td class="px-4 py-3.5">${statusBadge(c.status)}</td><td class="px-4 py-3.5">${priBadge(c.priority)}</td><td class="px-6 py-3.5 text-right text-[12px] font-bold text-slate-500">${c.updated}</td></tr>`).join('')}</tbody>
-      </table></div>
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100"><div class="font-display font-bold text-[16px]">Recent Complaints</div><button type="button" onclick="setTab('my')" class="text-[13px] font-bold text-brand-600 hover:underline">View all →</button></div>
+      ${recent.length ? `<div class="overflow-x-auto"><table class="w-full text-left min-w-[540px]">
+        <thead><tr class="text-[11px] font-extrabold tracking-wider text-slate-400 uppercase border-b border-slate-100"><th class="px-6 py-3">Complaint</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Priority</th><th class="px-6 py-3 text-right">Date</th></tr></thead>
+        <tbody>${recent.map(c=>`<tr onclick="openDetail('${c.id}')" class="border-b border-slate-50 table-row-hover cursor-pointer transition"><td class="px-6 py-3.5"><div class="flex items-center gap-3"><span class="text-[20px]">${catIcon(c.category)}</span><div class="min-w-0"><div class="font-bold text-[13.5px] truncate max-w-[260px]">${esc(c.title)}</div><div class="text-[11.5px] text-slate-500 font-semibold">${esc(c.id)} • ${esc(c.category)}</div></div></div></td><td class="px-4 py-3.5">${statusBadge(c.status)}</td><td class="px-4 py-3.5">${priBadge(c.priority)}</td><td class="px-6 py-3.5 text-right text-[12px] font-bold text-slate-500">${esc(c.updated)}</td></tr>`).join('')}</tbody>
+      </table></div>` : `<div class="p-10 text-center"><div class="text-[28px]">📭</div><div class="font-bold text-[15px] mt-2">No complaints submitted yet</div><p class="text-[13px] text-slate-500 mt-1">File your first campus complaint and AI will route it automatically.</p><button type="button" onclick="setTab('new')" class="btn-primary rounded-xl px-5 py-2.5 text-[13px] font-bold mt-4">+ File Complaint</button></div>`}
     </div>
     <div class="space-y-5">
-      <div class="card p-6 fade-slide"><div class="font-display font-bold text-[15px]">Resolution Breakdown</div><div class="h-[190px] mt-3"><canvas id="stuDonut"></canvas></div>
-        <div class="grid grid-cols-3 gap-2 mt-4 text-center">${[['Resolved','43%','#059669'],['Active','36%','#2563EB'],['Pending','21%','#D97706']].map(x=>`<div class="bg-slate-50 rounded-xl py-2"><div class="font-extrabold text-[14px]" style="color:${x[2]}">${x[1]}</div><div class="text-[11px] font-bold text-slate-500">${x[0]}</div></div>`).join('')}</div></div>
-      <div class="card p-6 fade-slide"><div class="font-display font-bold text-[15px]">💡 Tips for faster resolution</div><ul class="mt-3 space-y-2.5 text-[13px] font-medium text-slate-600"><li class="flex gap-2"><span class="text-brand-600 font-bold">1.</span> Add exact building + room number</li><li class="flex gap-2"><span class="text-brand-600 font-bold">2.</span> Mention "since when" it started</li><li class="flex gap-2"><span class="text-brand-600 font-bold">3.</span> Attach a photo if possible</li></ul><button onclick="setTab('new')" class="w-full mt-4 btn-ghost rounded-xl py-2.5 font-bold text-[13px]">File with AI Assist ✦</button></div>
+      <div class="card p-6 fade-slide"><div class="font-display font-bold text-[15px]">Status Breakdown</div>
+        ${total ? `<div class="h-[190px] mt-3"><canvas id="stuDonut"></canvas></div>
+        <div class="grid grid-cols-3 gap-2 mt-4 text-center">${[['Resolved',resolved,'#059669'],['Active',active,'#2563EB'],['Pending',pending,'#D97706']].map(x=>`<div class="bg-slate-50 rounded-xl py-2"><div class="font-extrabold text-[15px] stat-num" style="color:${x[2]}">${x[1]}</div><div class="text-[11px] font-bold text-slate-500">${x[0]}</div></div>`).join('')}</div>`
+        : `<div class="py-10 text-center text-[13px] text-slate-400 font-medium">Chart will appear once you submit a complaint.</div>`}
+      </div>
+      <div class="card p-6 fade-slide"><div class="font-display font-bold text-[15px]">Tips for faster resolution</div><ul class="mt-3 space-y-2.5 text-[13px] font-medium text-slate-600"><li class="flex gap-2"><span class="text-brand-600 font-bold">1.</span> Add exact building and room number</li><li class="flex gap-2"><span class="text-brand-600 font-bold">2.</span> Mention when the issue started</li><li class="flex gap-2"><span class="text-brand-600 font-bold">3.</span> Describe safety or urgency clearly</li></ul><button type="button" onclick="setTab('new')" class="w-full mt-4 btn-ghost rounded-xl py-2.5 font-bold text-[13px]">File with AI Assist ✦</button></div>
     </div>
   </div>`;
 }
 function initStudentMiniCharts(){
+  const mine = myComplaints();
+  if(!mine.length) return;
   const ctx=$('stuDonut');if(!ctx)return;
-  charts.d1=new Chart(ctx,{type:'doughnut',data:{labels:['Resolved','In Progress','Pending'],datasets:[{data:[43,36,21],backgroundColor:['#059669','#2563EB','#F59E0B'],borderWidth:3,borderColor:'#fff'}]},options:{cutout:'68%',plugins:{legend:{display:false}},maintainAspectRatio:false}});
+  const active = mine.filter(c=>['Under Review','Assigned','In Progress','Escalated'].includes(c.status)).length;
+  const resolved = mine.filter(c=>['Resolved','Closed'].includes(c.status)).length;
+  const pending = mine.filter(c=>c.status==='Submitted').length;
+  charts.d1=new Chart(ctx,{type:'doughnut',data:{labels:['Resolved','Active','Pending'],datasets:[{data:[resolved,active,pending],backgroundColor:['#059669','#2563EB','#F59E0B'],borderWidth:3,borderColor:'#fff'}]},options:{cutout:'68%',plugins:{legend:{display:false}},maintainAspectRatio:false}});
 }
 function studentMy(){
-  const all=myComplaints();
-  const f=all.filter(c=>(state.filterStatus==='All'||c.status===state.filterStatus)&&(state.filterPriority==='All'||c.priority===state.filterPriority)&&(!state.search||(c.title+c.id+c.category).toLowerCase().includes(state.search.toLowerCase())));
+  const all = myComplaints();
+  const priOrder = {Critical:0, High:1, Medium:2, Low:3};
+  let f = all.filter(c =>
+    (state.filterStatus==='All'||c.status===state.filterStatus)
+    && (state.filterPriority==='All'||c.priority===state.filterPriority)
+    && (!state.search||(c.title+c.id+c.category+c.building).toLowerCase().includes(state.search.toLowerCase()))
+  );
+  if(state.sortBy==='oldest') f = [...f].sort((a,b)=>a.createdTs - b.createdTs);
+  else if(state.sortBy==='priority') f = [...f].sort((a,b)=>(priOrder[a.priority]??9)-(priOrder[b.priority]??9));
+  else f = [...f].sort((a,b)=>b.createdTs - a.createdTs);
+
+  const totalPages = Math.max(1, Math.ceil(f.length / state.pageSize));
+  if(state.page > totalPages) state.page = totalPages;
+  const pageItems = f.slice((state.page-1)*state.pageSize, state.page*state.pageSize);
+
   return `
   <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-5 fade-slide"><div><h1 class="display font-extrabold text-[26px]">My Complaints</h1><p class="text-slate-500 text-[14px] font-medium">${all.length} total • ${all.filter(c=>['Resolved','Closed'].includes(c.status)).length} resolved</p></div>
-  <button onclick="setTab('new')" class="btn-primary rounded-xl px-5 py-3 font-bold text-[13.5px] sm:ml-auto">+ New Complaint</button></div>
+  <button type="button" onclick="setTab('new')" class="btn-primary rounded-xl px-5 py-2.5 font-bold text-[13.5px] sm:ml-auto">+ New Complaint</button></div>
   <div class="card p-4 mb-4 flex flex-col md:flex-row gap-3 fade-slide">
-    <div class="relative flex-1"><svg class="absolute left-3.5 top-3.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input value="${esc(state.search)}" oninput="state.search=this.value;renderTab()" placeholder="Search by title, ID or category..." class="w-full border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-[13.5px] font-medium"/></div>
-    <select onchange="state.filterStatus=this.value;renderTab()" class="border border-slate-200 rounded-xl px-4 py-3 text-[13.5px] font-bold bg-white">${['All','Submitted','Under Review','Assigned','In Progress','Resolved','Closed','Escalated'].map(s=>`<option ${state.filterStatus===s?'selected':''}>${s}</option>`).join('')}</select>
-    <select onchange="state.filterPriority=this.value;renderTab()" class="border border-slate-200 rounded-xl px-4 py-3 text-[13.5px] font-bold bg-white">${['All','Critical','High','Medium','Low'].map(s=>`<option ${state.filterPriority===s?'selected':''}>${s==='All'?'All Priorities':s}</option>`).join('')}</select>
+    <div class="relative flex-1"><svg class="absolute left-3.5 top-3.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input aria-label="Search complaints" value="${esc(state.search)}" oninput="state.search=this.value;state.page=1;renderTab()" placeholder="Search by title, ID, category or building..." class="w-full border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-[13.5px] font-medium"/></div>
+    <select aria-label="Filter by status" onchange="state.filterStatus=this.value;state.page=1;renderTab()" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px] font-bold bg-white">${['All','Submitted','Under Review','Assigned','In Progress','Resolved','Closed','Escalated'].map(s=>`<option value="${s}" ${state.filterStatus===s?'selected':''}>${s==='All'?'All Statuses':s}</option>`).join('')}</select>
+    <select aria-label="Filter by priority" onchange="state.filterPriority=this.value;state.page=1;renderTab()" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px] font-bold bg-white">${['All','Critical','High','Medium','Low'].map(s=>`<option value="${s}" ${state.filterPriority===s?'selected':''}>${s==='All'?'All Priorities':s}</option>`).join('')}</select>
+    <select aria-label="Sort complaints" onchange="state.sortBy=this.value;state.page=1;renderTab()" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-[13px] font-bold bg-white">
+      <option value="newest" ${state.sortBy==='newest'?'selected':''}>Newest first</option>
+      <option value="oldest" ${state.sortBy==='oldest'?'selected':''}>Oldest first</option>
+      <option value="priority" ${state.sortBy==='priority'?'selected':''}>Highest priority</option>
+    </select>
   </div>
-  <div class="grid gap-4 fade-slide">${f.length?f.map(c=>`
+  <div class="grid gap-3.5 fade-slide">${pageItems.length?pageItems.map(c=>`
     <div onclick="openDetail('${c.id}')" class="card card-hover p-5 cursor-pointer flex flex-col sm:flex-row sm:items-center gap-4">
       <div class="w-12 h-12 rounded-2xl grad-soft border border-brand-100 flex items-center justify-center text-[22px] shrink-0">${catIcon(c.category)}</div>
-      <div class="flex-1 min-w-0"><div class="font-bold text-[15px] leading-snug">${esc(c.title)}</div><div class="text-[12.5px] text-slate-500 font-semibold mt-1">${c.id} • ${c.category} • ${esc(c.building)} • ${c.date.split(' ')[0]}</div>
+      <div class="flex-1 min-w-0"><div class="font-bold text-[15px] leading-snug">${esc(c.title)}</div><div class="text-[12.5px] text-slate-500 font-semibold mt-1">${esc(c.id)} • ${esc(c.category)} • ${esc(c.building)} • ${esc(c.date.split(' ')[0])}</div>
       <div class="flex flex-wrap gap-2 mt-2.5">${statusBadge(c.status)}${priBadge(c.priority)}<span class="text-[11.5px] font-bold text-slate-500 bg-slate-100 rounded-full px-2.5 py-1">👤 ${esc(c.assignee)}</span></div></div>
-      <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0"><div class="text-[12px] font-bold text-slate-400">${c.updated}</div><span class="text-[13px] font-bold text-brand-600">Details →</span></div>
-    </div>`).join(''):'<div class="card p-12 text-center text-slate-400 font-semibold">No complaints match your filters.</div>'}</div>`;
+      <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0"><div class="text-[12px] font-bold text-slate-400">${esc(c.updated)}</div><span class="text-[13px] font-bold text-brand-600">Details →</span></div>
+    </div>`).join(''):`<div class="card p-12 text-center"><div class="text-[26px]">🔍</div><div class="font-bold text-[15px] mt-2">No complaints match your filters</div><p class="text-[13px] text-slate-400 mt-1">Try clearing search or filter criteria.</p></div>`}</div>
+  ${f.length > state.pageSize ? `<div class="flex items-center justify-between mt-5"><span class="text-[12.5px] font-semibold text-slate-500">Page ${state.page} of ${totalPages} (${f.length} results)</span><div class="flex gap-2"><button type="button" ${state.page<=1?'disabled':''} onclick="state.page--;renderTab()" class="btn-ghost rounded-xl px-4 py-2 text-[13px] font-bold disabled:opacity-40">← Prev</button><button type="button" ${state.page>=totalPages?'disabled':''} onclick="state.page++;renderTab()" class="btn-ghost rounded-xl px-4 py-2 text-[13px] font-bold disabled:opacity-40">Next →</button></div></div>` : ''}`;
 }
 
 /* ---- New Complaint with live AI ---- */
@@ -1014,14 +1108,8 @@ function studentNew(){
           ${['Block A','Block B','Block C','Boys Hostel A','Boys Hostel B','Girls Hostel A','Central Library','Reading Hall','Main Canteen','Seminar Hall 2','Science Block','North Parking Lot','Sports Complex','Admin Block'].map(b=>`<option ${state.formDraft.building===b?'selected':''}>${b}</option>`).join('')}</select></div>
         <div><label class="text-[12.5px] font-bold text-slate-600">Room / Floor (optional)</label><input id="fRoom" oninput="onFormType()" value="${esc(state.formDraft.room)}" placeholder="e.g. Room 304, Floor 2" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[14px] font-medium mt-1.5"/></div>
       </div>
-      <div class="mt-4 border-2 border-dashed border-slate-200 rounded-2xl p-5 text-center hover:border-brand-300 hover:bg-brand-50/50 transition cursor-pointer" onclick="fakeUpload(this)">
-        <div class="text-[26px]">📎</div><div class="font-bold text-[13.5px] mt-1">Drop photos or click to upload</div><div class="text-[12px] text-slate-500 font-medium">PNG, JPG up to 10MB • helps staff resolve 40% faster</div>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 mt-5">
-        <label class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex-1 cursor-pointer" onclick="event.preventDefault();this.querySelector('.toggle').classList.toggle('on')"><div class="toggle"></div><div><div class="font-bold text-[13px]">Submit anonymously</div><div class="text-[11.5px] text-slate-500 font-medium">Identity hidden from department staff</div></div></label>
-        <label class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex-1 cursor-pointer" onclick="event.preventDefault();this.querySelector('.toggle').classList.toggle('on')"><div class="toggle on"></div><div><div class="font-bold text-[13px]">Email updates</div><div class="text-[11.5px] text-slate-500 font-medium">Notify me at every stage</div></div></label>
-      </div>
-      <button onclick="preSubmit()" class="btn-primary w-full rounded-xl py-4 font-bold text-[15px] mt-5">Review AI Analysis & Submit →</button>
+      <div class="mt-4 bg-brand-50/50 border border-brand-100 rounded-xl px-4 py-3 text-[12.5px] font-medium text-slate-600">✦ Your complaint will be triaged by the FastAPI NLP engine and routed to the appropriate campus department.</div>
+      <button type="button" onclick="preSubmit()" class="btn-primary w-full rounded-xl py-3.5 font-bold text-[15px] mt-5">Review AI Analysis & Submit →</button>
     </div>
     <div class="lg:col-span-2"><div class="lg:sticky lg:top-[88px]" id="aiPanelWrap">${aiPanelHTML(null)}</div></div>
   </div>`;
@@ -1088,11 +1176,15 @@ function preSubmit(){
         ${[[catIcon(a.category)+' '+a.category,'Category'],['● '+a.urgency,'Urgency'],[a.department.split(' ')[0]+' dept','Routes to'],[a.eta,'ETA']].map(x=>`<div class="bg-brand-50/60 border border-brand-100 rounded-xl p-2.5"><div class="font-extrabold text-[12px]">${esc(x[0])}</div><div class="text-[10.5px] font-bold text-slate-400 uppercase">${x[1]}</div></div>`).join('')}
       </div>
       ${a.duplicates.length?`<div class="mt-3 bg-amber-50 border border-amber-200 rounded-xl p-3 text-[12.5px] font-semibold text-amber-800">⚠ Will be linked with ${a.duplicates.length} similar report(s) for faster joint resolution.</div>`:''}
-      <div class="flex gap-3 mt-5"><button onclick="closeConfirm()" class="flex-1 btn-ghost rounded-xl py-3 font-bold text-[14px]">Edit Details</button><button onclick="finalSubmit()" class="flex-[2] btn-primary rounded-xl py-3 font-bold text-[14px]">✓ Confirm & Submit</button></div>
+      <div class="flex gap-3 mt-5"><button type="button" onclick="closeConfirm()" class="flex-1 btn-ghost rounded-xl py-3 font-bold text-[14px]">Edit Details</button><button type="button" id="confirmSubmitBtn" onclick="finalSubmit()" class="flex-[2] btn-primary rounded-xl py-3 font-bold text-[14px]">✓ Confirm & Submit</button></div>
     </div>`;
 }
 function closeConfirm(){$('confirmModal').classList.add('hidden');$('confirmModal').classList.remove('flex');}
 async function finalSubmit(){
+  if(state.submitting) return;
+  state.submitting = true;
+  const submitBtn = $('confirmSubmitBtn');
+  if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
   const t=$('fTitle').value.trim(),d=$('fDesc').value.trim();
   const building=$('fBuilding').value, room=$('fRoom').value;
   try {
@@ -1109,20 +1201,28 @@ async function finalSubmit(){
         student_email: state.user.detail
       })
     });
+    if(res.status === 401){ closeConfirm(); handleSessionExpired(); return; }
     const data = await res.json();
     if(!res.ok) throw new Error(data.detail || 'Submission failed');
     await refreshComplaintsFromApi();
-    state.formDraft={title:'',desc:'',building:'',room:''};state.lastAI=null;
-    closeConfirm();renderNotifs();setTab('my');
+    state.formDraft={title:'',desc:'',building:'Block A',room:''};state.lastAI=null;
+    closeConfirm();renderNotifs();buildSidebar();setTab('my');
     toast('Complaint submitted!',`${data.id} • Routed to ${data.department}`,'success');
-    setTimeout(()=>openDetail(data.id),400);
+    setTimeout(()=>openDetail(data.id),250);
   } catch (e) {
     toast('Submission failed', e.message || 'Could not reach backend API.', 'warn');
+  } finally {
+    state.submitting = false;
+    if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = '✓ Confirm & Submit'; }
   }
 }
 function studentTrack(){
   const mine=myComplaints();
-  const sel=state.complaints.find(c=>c.id===state.selectedTrack)||mine[0];
+  if(!mine.length){
+    return `<div class="mb-5 fade-slide"><h1 class="display font-extrabold text-[26px]">Track Complaint Status</h1><p class="text-slate-500 text-[14px] font-medium">Live timeline updates from the assigned campus team.</p></div>
+    <div class="card p-12 text-center fade-slide"><div class="text-[30px]">📍</div><div class="font-bold text-[16px] mt-2">No complaints to track yet</div><p class="text-[13.5px] text-slate-500 mt-1">Submit a complaint first to view its live resolution timeline.</p><button type="button" onclick="setTab('new')" class="btn-primary rounded-xl px-5 py-2.5 text-[13px] font-bold mt-4">+ New Complaint</button></div>`;
+  }
+  const sel=mine.find(c=>c.id===state.selectedTrack)||mine[0];
   state.selectedTrack=sel.id;
   const steps=['Submitted','Under Review','Assigned','In Progress','Resolved'];
   const idx = sel.status==='Closed'?5:steps.indexOf(sel.status==='Escalated'?'In Progress':sel.status);
@@ -1176,21 +1276,24 @@ function staffQueue(){return state.complaints.filter(c=>!['Closed'].includes(c.s
 function staffOverview(){
   const q=staffQueue();
   const urgent=q.filter(c=>c.priority==='Critical'||c.status==='Escalated');
-  const open=q.length, sla=94;
+  const open=q.length;
+  const mineCount=q.filter(c=>c.assignee===state.user?.name).length;
+  const resolvedCount=state.complaints.filter(c=>['Resolved','Closed'].includes(c.status)).length;
+  const filtered=q.filter(c=>state.staffFilter==='all'?true:state.staffFilter==='mine'?c.assignee===state.user?.name:c.assignee==='Unassigned');
   return `
-  <div class="flex flex-col lg:flex-row lg:items-center gap-4 mb-6 fade-slide"><div><h1 class="display font-extrabold text-[26px] sm:text-[30px]">Staff Command Queue 🛠️</h1><p class="text-slate-500 text-[14px] font-medium">AI-prioritized workload • Electrical Maintenance • ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</p></div>
-  <div class="lg:ml-auto flex gap-2.5"><button onclick="setTab('inbox')" class="btn-ghost rounded-xl px-5 py-3 font-bold text-[13.5px]">Open Smart Inbox</button><button onclick="toast('AI Copilot','Drafting shift summary from today\\'s activity...','info')" class="btn-primary rounded-xl px-5 py-3 font-bold text-[13.5px]">✦ AI Shift Summary</button></div></div>
+  <div class="flex flex-col lg:flex-row lg:items-center gap-4 mb-6 fade-slide"><div><h1 class="display font-extrabold text-[26px] sm:text-[30px]">Staff Command Queue</h1><p class="text-slate-500 text-[14px] font-medium">Live campus queue • ${esc(state.user?.name||'Staff')}</p></div>
+  <div class="lg:ml-auto flex gap-2.5"><button type="button" onclick="setTab('inbox')" class="btn-ghost rounded-xl px-5 py-2.5 font-bold text-[13.5px]">Open Kanban Inbox</button></div></div>
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 fade-slide">
-    ${[['Open Queue',open,'Across all departments','📥','#2563EB','bg-brand-50',open+' active'],['Urgent Attention',urgent.length,'Critical + escalated','🚨','#E11D48','bg-rose-50','Act now'],['My Assigned','6','Personally owned','👤','#7C3AED','bg-violet-50','2 due today'],['SLA Compliance',sla+'%','This month','✅','#059669','bg-emerald-50','▲ 3.1%']].map(s=>`
-    <div class="card p-5 card-hover"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl ${s[5]} flex items-center justify-center text-[18px]">${s[3]}</div><span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 rounded-full px-2 py-0.5">${s[6]}</span></div><div class="stat-num font-display font-extrabold text-[30px] mt-3">${s[1]}</div><div class="font-bold text-[13.5px]">${s[0]}</div><div class="text-[12px] text-slate-500 font-medium">${s[2]}</div></div>`).join('')}
+    ${[['Open Queue',open,'Active complaints','📥','bg-brand-50'],['Urgent Attention',urgent.length,'Critical or escalated','🚨','bg-rose-50'],['Assigned to Me',mineCount,'Owned by you','👤','bg-violet-50'],['Resolved',resolvedCount,'Completed tickets','✅','bg-emerald-50']].map(s=>`
+    <div class="card p-5 card-hover"><div class="w-10 h-10 rounded-xl ${s[4]} flex items-center justify-center text-[18px]">${s[3]}</div><div class="stat-num font-display font-extrabold text-[30px] mt-3">${s[1]}</div><div class="font-bold text-[13.5px]">${s[0]}</div><div class="text-[12px] text-slate-500 font-medium">${s[2]}</div></div>`).join('')}
   </div>
-  ${urgent.length?`<div class="card mt-5 p-0 overflow-hidden !border-rose-200 fade-slide"><div class="bg-gradient-to-r from-rose-600 to-orange-500 px-6 py-3.5 flex items-center gap-2.5"><span class="w-2.5 h-2.5 bg-white rounded-full pulse-dot"></span><span class="font-display font-extrabold text-white text-[15px]">🚨 Urgent Attention Required (${urgent.length})</span><button onclick="setTab('urgent')" class="ml-auto text-[12.5px] font-extrabold bg-white text-rose-600 rounded-lg px-3.5 py-1.5">Handle Now →</button></div>
-  <div class="divide-y divide-slate-50">${urgent.slice(0,3).map(c=>`<div onclick="openDetail('${c.id}')" class="px-6 py-4 flex flex-wrap items-center gap-3 hover:bg-rose-50/50 cursor-pointer transition"><span class="text-[22px]">${catIcon(c.category)}</span><div class="flex-1 min-w-[220px]"><div class="font-bold text-[14px]">${esc(c.title)}</div><div class="text-[12px] text-slate-500 font-semibold">${c.id} • ${esc(c.building)} • ${c.updated}</div></div>${priBadge(c.priority)}${statusBadge(c.status)}<span class="text-[13px] font-bold text-brand-600">Open →</span></div>`).join('')}</div></div>`:''}
+  ${urgent.length?`<div class="card mt-5 p-0 overflow-hidden !border-rose-200 fade-slide"><div class="bg-gradient-to-r from-rose-600 to-orange-500 px-6 py-3.5 flex items-center gap-2.5"><span class="w-2.5 h-2.5 bg-white rounded-full pulse-dot"></span><span class="font-display font-extrabold text-white text-[15px]">Urgent Attention Required (${urgent.length})</span><button type="button" onclick="setTab('urgent')" class="ml-auto text-[12.5px] font-extrabold bg-white text-rose-600 rounded-lg px-3.5 py-1.5">Handle Now →</button></div>
+  <div class="divide-y divide-slate-50">${urgent.slice(0,3).map(c=>`<div onclick="openDetail('${c.id}')" class="px-6 py-4 flex flex-wrap items-center gap-3 hover:bg-rose-50/50 cursor-pointer transition"><span class="text-[22px]">${catIcon(c.category)}</span><div class="flex-1 min-w-[220px]"><div class="font-bold text-[14px]">${esc(c.title)}</div><div class="text-[12px] text-slate-500 font-semibold">${esc(c.id)} • ${esc(c.building)} • ${esc(c.updated)}</div></div>${priBadge(c.priority)}${statusBadge(c.status)}<span class="text-[13px] font-bold text-brand-600">Open →</span></div>`).join('')}</div></div>`:''}
   <div class="card mt-5 p-0 overflow-hidden fade-slide">
-    <div class="flex flex-wrap items-center gap-3 px-6 py-4 border-b border-slate-100"><div class="font-display font-bold text-[16px]">Today's Priority Queue</div><span class="text-[11.5px] font-extrabold text-brand-600 bg-brand-50 border border-brand-100 rounded-full px-2.5 py-1">✦ AI-SORTED BY IMPACT</span>
-    <div class="ml-auto flex gap-2">${['all','mine','unassigned'].map(f=>`<button onclick="state.staffFilter='${f}';renderTab()" class="text-[12.5px] font-bold rounded-lg px-3.5 py-2 transition ${state.staffFilter===f?'grad-bg text-white shadow':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${f==='all'?'All':f==='mine'?'Assigned to me':'Unassigned'}</button>`).join('')}</div></div>
-    <div class="overflow-x-auto"><table class="w-full text-left min-w-[760px]"><thead><tr class="text-[11px] font-extrabold tracking-wider text-slate-400 uppercase border-b border-slate-100"><th class="px-6 py-3">Complaint</th><th class="px-4 py-3">AI Priority</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Assignee</th><th class="px-6 py-3 text-right">Actions</th></tr></thead>
-    <tbody>${q.filter(c=>state.staffFilter==='all'?true:state.staffFilter==='mine'?c.assignee==='Rahul Verma':c.assignee==='Unassigned').slice(0,8).map(c=>`<tr class="border-b border-slate-50 table-row-hover transition"><td class="px-6 py-3.5"><div class="font-bold text-[13.5px] max-w-[320px]">${esc(c.title)}</div><div class="text-[11.5px] text-slate-500 font-semibold mt-0.5">${c.id} • ${c.category} • 👍 ${c.upvotes}</div></td><td class="px-4 py-3.5">${priBadge(c.priority)}<div class="text-[10.5px] font-bold text-slate-400 mt-1">AI ${c.aiConf}%</div></td><td class="px-4 py-3.5">${statusBadge(c.status)}</td><td class="px-4 py-3.5 text-[12.5px] font-bold">${esc(c.assignee)}</td><td class="px-6 py-3.5 text-right whitespace-nowrap"><button onclick="openDetail('${c.id}')" class="text-[12.5px] font-bold text-brand-600 hover:underline">Manage</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="flex flex-wrap items-center gap-3 px-6 py-4 border-b border-slate-100"><div class="font-display font-bold text-[16px]">Priority Queue</div>
+    <div class="ml-auto flex gap-2">${['all','mine','unassigned'].map(f=>`<button type="button" onclick="state.staffFilter='${f}';renderTab()" class="text-[12.5px] font-bold rounded-lg px-3.5 py-2 transition ${state.staffFilter===f?'grad-bg text-white shadow':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${f==='all'?'All':f==='mine'?'Assigned to me':'Unassigned'}</button>`).join('')}</div></div>
+    ${filtered.length ? `<div class="overflow-x-auto"><table class="w-full text-left min-w-[700px]"><thead><tr class="text-[11px] font-extrabold tracking-wider text-slate-400 uppercase border-b border-slate-100"><th class="px-6 py-3">Complaint</th><th class="px-4 py-3">AI Priority</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Assignee</th><th class="px-6 py-3 text-right">Actions</th></tr></thead>
+    <tbody>${filtered.slice(0,12).map(c=>`<tr class="border-b border-slate-50 table-row-hover transition"><td class="px-6 py-3.5"><div class="font-bold text-[13.5px] max-w-[320px]">${esc(c.title)}</div><div class="text-[11.5px] text-slate-500 font-semibold mt-0.5">${esc(c.id)} • ${esc(c.category)}</div></td><td class="px-4 py-3.5">${priBadge(c.priority)}<div class="text-[10.5px] font-bold text-slate-400 mt-1">AI ${c.aiConf}%</div></td><td class="px-4 py-3.5">${statusBadge(c.status)}</td><td class="px-4 py-3.5 text-[12.5px] font-bold">${esc(c.assignee)}</td><td class="px-6 py-3.5 text-right whitespace-nowrap"><button type="button" onclick="openDetail('${c.id}')" class="text-[12.5px] font-bold text-brand-600 hover:underline">Manage</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="p-10 text-center text-[13.5px] font-semibold text-slate-400">No complaints in this queue filter.</div>`}
   </div>`;
 }
 function staffInbox(){
@@ -1211,17 +1314,17 @@ function staffInbox(){
     </div>`).join('')}</div>`;
 }
 function staffUrgent(){
-  const u=state.complaints.filter(c=>c.priority==='Critical'||c.status==='Escalated'||c.priority==='High').slice(0,6);
+  const u=state.complaints.filter(c=>c.priority==='Critical'||c.status==='Escalated'||c.priority==='High');
   return `
-  <div class="mb-5 fade-slide"><h1 class="display font-extrabold text-[26px]">🚨 Urgent Attention</h1><p class="text-slate-500 text-[14px] font-medium">Critical & escalated items ranked by AI impact score.</p></div>
-  <div class="space-y-4">${u.map((c,i)=>`
+  <div class="mb-5 fade-slide"><h1 class="display font-extrabold text-[26px]">Urgent Attention</h1><p class="text-slate-500 text-[14px] font-medium">Critical, High priority, and Escalated complaints from the backend.</p></div>
+  <div class="space-y-4">${u.length ? u.map((c,i)=>`
     <div class="card p-5 !border-l-4 fade-slide" style="border-left-color:${c.priority==='Critical'?'#E11D48':'#EA580C'}">
       <div class="flex flex-wrap items-start gap-4"><div class="w-11 h-11 rounded-xl ${c.priority==='Critical'?'bg-rose-600':'bg-orange-500'} text-white font-extrabold flex items-center justify-center text-[16px] shadow-lg">#${i+1}</div>
-      <div class="flex-1 min-w-[240px]"><div class="font-display font-extrabold text-[16px]">${esc(c.title)}</div><div class="text-[12.5px] text-slate-500 font-semibold mt-1">${c.id} • ${c.category} • ${esc(c.building)} • 👍 ${c.upvotes} students affected</div>
+      <div class="flex-1 min-w-[240px]"><div class="font-display font-extrabold text-[16px]">${esc(c.title)}</div><div class="text-[12.5px] text-slate-500 font-semibold mt-1">${esc(c.id)} • ${esc(c.category)} • ${esc(c.building)}</div>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mt-3 text-[13px] font-medium text-slate-700 italic">"${esc(c.aiSummary)}"</div>
-      <div class="flex flex-wrap gap-2 mt-3">${priBadge(c.priority)}${statusBadge(c.status)}<span class="text-[11.5px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 rounded-full px-2.5 py-1">⏱ SLA: ${c.eta}</span></div></div>
-      <div class="flex flex-col gap-2 shrink-0 w-full sm:w-[180px]"><button onclick="openDetail('${c.id}')" class="btn-primary rounded-xl py-2.5 font-bold text-[13px]">Manage Now</button><button onclick="escalate('${c.id}')" class="btn-ghost rounded-xl py-2.5 font-bold text-[13px]">Escalate ↑</button><button onclick="toast('Officer notified','Backup officer requested for ${c.id}.','info')" class="btn-ghost rounded-xl py-2.5 font-bold text-[13px]">Request Backup</button></div></div>
-    </div>`).join('')}</div>`;
+      <div class="flex flex-wrap gap-2 mt-3">${priBadge(c.priority)}${statusBadge(c.status)}<span class="text-[11.5px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 rounded-full px-2.5 py-1">⏱ ETA: ${esc(c.eta)}</span></div></div>
+      <div class="flex flex-col gap-2 shrink-0 w-full sm:w-[180px]"><button type="button" onclick="openDetail('${c.id}')" class="btn-primary rounded-xl py-2.5 font-bold text-[13px]">Manage Now</button><button type="button" onclick="changeStatus('${c.id}','Escalated')" class="btn-ghost rounded-xl py-2.5 font-bold text-[13px]">Escalate ↑</button></div></div>
+    </div>`).join('') : `<div class="card p-12 text-center text-[14px] font-semibold text-slate-400">No urgent or critical complaints right now.</div>`}</div>`;
 }
 function staffPerf(){
   return `
@@ -1246,45 +1349,36 @@ function initStaffPerfCharts(){
 function escalate(id){const c=state.complaints.find(x=>x.id===id);c.status='Escalated';c.updated='Just now';c.timeline.push(['Escalated','Just now','Escalated by Rahul Verma — flagged for admin review.']);renderTab();toast('Escalated',`${id} flagged for admin review.`,'warn');}
 
 /* ==================================================================
-   ADMIN VIEWS
+   ADMIN VIEWS (100% Real API Data)
 ================================================================== */
 function adminOverview(){
-  const total=state.complaints.length, open=state.complaints.filter(c=>!['Resolved','Closed'].includes(c.status)).length;
-  const res=state.complaints.filter(c=>['Resolved','Closed'].includes(c.status)).length;
+  const total=state.complaints.length;
+  const open=state.complaints.filter(c=>!['Resolved','Closed'].includes(c.status)).length;
+  const resolved=state.complaints.filter(c=>['Resolved','Closed'].includes(c.status)).length;
+  const critical=state.complaints.filter(c=>c.priority==='Critical'||c.status==='Escalated').length;
+  const resRate=total?Math.round((resolved/total)*100)+'%':'—';
   return `
-  <div class="flex flex-col lg:flex-row lg:items-center gap-4 mb-6 fade-slide"><div><h1 class="display font-extrabold text-[26px] sm:text-[30px]">Campus Command Center 📊</h1><p class="text-slate-500 text-[14px] font-medium">Northbridge University • 12,400 students • Live as of ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</p></div>
-  <div class="lg:ml-auto flex gap-2.5"><select onchange="toast('Range changed','Analytics refreshing for '+this.value,'info')" class="border border-slate-200 rounded-xl px-4 py-3 text-[13px] font-bold bg-white"><option>Last 30 days</option><option>Last 7 days</option><option>This semester</option></select><button onclick="toast('Report exported','Campus-health-report-Sep-2026.pdf downloaded.')" class="btn-primary rounded-xl px-5 py-3 font-bold text-[13.5px]">⬇ Export Report</button></div></div>
+  <div class="flex flex-col lg:flex-row lg:items-center gap-4 mb-6 fade-slide"><div><h1 class="display font-extrabold text-[26px] sm:text-[30px]">Campus Command Center</h1><p class="text-slate-500 text-[14px] font-medium">Live PostgreSQL metrics • ${total} total records</p></div>
+  <div class="lg:ml-auto flex gap-2.5"><button type="button" onclick="setTab('inbox')" class="btn-ghost rounded-xl px-5 py-2.5 font-bold text-[13.5px]">All Complaints</button></div></div>
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 fade-slide">
-    ${[['Total Complaints','1,284','▲ 8.2% vs Aug','📋','bg-brand-50'],['Resolution Rate','93.4%','▲ 4.1 pts','✅','bg-emerald-50'],['Avg. Resolve Time','1.9 days','▼ from 6.2 days','⚡','bg-violet-50'],['Student CSAT','4.6 / 5','▲ 0.3 pts','⭐','bg-amber-50']].map(s=>`
-    <div class="card p-5 card-hover"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl ${s[4]} flex items-center justify-center text-[18px]">${s[3]}</div></div><div class="stat-num font-display font-extrabold text-[28px] mt-3">${s[1]}</div><div class="font-bold text-[13.5px]">${s[0]}</div><div class="text-[11.5px] font-bold text-emerald-600 mt-0.5">${s[2]}</div></div>`).join('')}
+    ${[['Total Complaints',total,'All stored records','📋','bg-brand-50'],['Open / Active',open,'Requiring action','⚙️','bg-amber-50'],['Resolved Rate',resRate,`${resolved} resolved/closed`,'✅','bg-emerald-50'],['Critical / Escalated',critical,'High urgency items','🚨','bg-rose-50']].map(s=>`
+    <div class="card p-5 card-hover"><div class="w-10 h-10 rounded-xl ${s[4]} flex items-center justify-center text-[18px]">${s[3]}</div><div class="stat-num font-display font-extrabold text-[28px] mt-3">${s[1]}</div><div class="font-bold text-[13.5px]">${s[0]}</div><div class="text-[12px] text-slate-500 font-medium">${s[2]}</div></div>`).join('')}
   </div>
-  <div class="grid lg:grid-cols-3 gap-5 mt-5">
-    <div class="lg:col-span-2 card p-6 fade-slide"><div class="flex items-center justify-between"><div class="font-display font-bold text-[16px]">Complaint Volume & Resolution Trend</div><div class="flex gap-3 text-[11.5px] font-bold"><span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-brand-600"></span> Filed</span><span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Resolved</span></div></div><div class="h-[260px] mt-4"><canvas id="admTrend"></canvas></div></div>
-    <div class="card p-6 fade-slide"><div class="font-display font-bold text-[16px]">By Category</div><div class="h-[220px] mt-4"><canvas id="admCat"></canvas></div><div class="mt-3 text-[12px] font-bold text-slate-500 text-center">Top: Electrical (24%) • Plumbing (18%)</div></div>
-  </div>
-  <div class="grid lg:grid-cols-3 gap-5 mt-5">
-    <div class="card p-6 fade-slide"><div class="font-display font-bold text-[16px]">✦ AI Insights Feed</div>
-      <div class="space-y-3 mt-4">
-        <div class="flex gap-3 bg-rose-50 border border-rose-200 rounded-xl p-3.5"><span class="text-[18px]">🔥</span><div><div class="font-extrabold text-[13px] text-rose-800">Anomaly: Canteen complaints +180%</div><div class="text-[12.5px] text-rose-700 font-medium">4 food-safety reports in 7 days. Recommend hygiene audit this week.</div></div></div>
-        <div class="flex gap-3 bg-brand-50 border border-brand-100 rounded-xl p-3.5"><span class="text-[18px]">🔗</span><div><div class="font-extrabold text-[13px] text-brand-800">Pattern: Block C electrical cluster</div><div class="text-[12.5px] text-brand-700 font-medium">3 linked outages suggest transformer fault. Joint work order created.</div></div></div>
-        <div class="flex gap-3 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5"><span class="text-[18px]">📈</span><div><div class="font-extrabold text-[13px] text-emerald-800">Win: Housekeeping SLA at 97%</div><div class="text-[12.5px] text-emerald-700 font-medium">Fastest team this month. Consider sharing their playbook.</div></div></div>
-        <div class="flex gap-3 bg-amber-50 border border-amber-200 rounded-xl p-3.5"><span class="text-[18px]">⏱</span><div><div class="font-extrabold text-[13px] text-amber-800">Forecast: IT load spike Monday</div><div class="text-[12.5px] text-amber-700 font-medium">Assignment deadlines predict +40% network tickets. Pre-staff support.</div></div></div>
-      </div></div>
-    <div class="lg:col-span-2 card p-0 overflow-hidden fade-slide">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100"><div class="font-display font-bold text-[16px]">Department Performance</div><button onclick="setTab('departments')" class="text-[13px] font-bold text-brand-600 hover:underline">View all →</button></div>
-      <div class="overflow-x-auto"><table class="w-full text-left min-w-[520px]"><thead><tr class="text-[11px] font-extrabold tracking-wider text-slate-400 uppercase border-b border-slate-100"><th class="px-6 py-3">Department</th><th class="px-4 py-3">Open</th><th class="px-4 py-3">SLA</th><th class="px-4 py-3">Load</th><th class="px-6 py-3">Health</th></tr></thead><tbody>
-      ${DEPARTMENTS.slice(0,6).map(d=>`<tr class="border-b border-slate-50 table-row-hover"><td class="px-6 py-3.5"><div class="flex items-center gap-2.5"><span class="text-[18px]">${d.icon}</span><span class="font-bold text-[13.5px]">${d.name}</span></div></td><td class="px-4 py-3.5 font-extrabold text-[14px]">${d.open}</td><td class="px-4 py-3.5"><span class="text-[12.5px] font-extrabold ${d.sla>=94?'text-emerald-600':d.sla>=90?'text-amber-600':'text-rose-600'}">${d.sla}%</span></td><td class="px-4 py-3.5"><span class="text-[11px] font-extrabold rounded-full px-2.5 py-1 ${d.load==='High'?'bg-rose-50 text-rose-600':d.load==='Normal'?'bg-brand-50 text-brand-600':'bg-emerald-50 text-emerald-600'}">${d.load}</span></td><td class="px-6 py-3.5 w-[160px]"><div class="progress-bar"><div class="progress-fill" style="width:${d.sla}%"></div></div></td></tr>`).join('')}</tbody></table></div>
-    </div>
-  </div>
-  <div class="card mt-5 p-6 fade-slide"><div class="font-display font-bold text-[16px]">🔥 Campus Heatmap — Complaints by Building (this month)</div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mt-4">${[['Block C',42,'#DC2626'],['Library',35,'#EA580C'],['Hostel B',28,'#F59E0B'],['Block A',22,'#F59E0B'],['Canteen',19,'#FBBF24'],['Block B',15,'#93C5FD'],['Hostel A',12,'#BFDBFE'],['Parking N',9,'#DBEAFE'],['Seminar',7,'#DBEAFE'],['Reading H.',6,'#EFF6FF'],['Science Bl.',5,'#EFF6FF'],['Sports',4,'#EFF6FF'],['Admin',3,'#F8FAFC'],['Route 7',8,'#DBEAFE']].map(h=>`<div class="heat-cell rounded-xl p-3 text-center border border-slate-200" style="background:${h[2]}22"><div class="font-extrabold text-[20px]" style="color:${h[2]}">${h[1]}</div><div class="text-[11px] font-bold text-slate-600">${h[0]}</div></div>`).join('')}</div>
-    <div class="text-[12px] font-semibold text-slate-500 mt-3">Darker = more complaints • AI auto-flags clusters above 25 for preventive maintenance.</div></div>`;
+  <div class="grid lg:grid-cols-2 gap-5 mt-5">
+    <div class="card p-6 fade-slide"><div class="font-display font-bold text-[16px]">Status Distribution</div>${total?'<div class="h-[240px] mt-4"><canvas id="admTrend"></canvas></div>':'<div class="py-12 text-center text-[13px] text-slate-400">No complaints recorded yet.</div>'}</div>
+    <div class="card p-6 fade-slide"><div class="font-display font-bold text-[16px]">By Category</div>${total?'<div class="h-[240px] mt-4"><canvas id="admCat"></canvas></div>':'<div class="py-12 text-center text-[13px] text-slate-400">No category data yet.</div>'}</div>
+  </div>`;
 }
 function initAdminCharts(){
+  if(!state.complaints.length) return;
+  const statuses=['Submitted','Under Review','Assigned','In Progress','Resolved','Escalated','Closed'];
+  const statusCounts=statuses.map(s=>state.complaints.filter(c=>c.status===s).length);
   const t=$('admTrend');
-  if(t)charts.at=new Chart(t,{type:'line',data:{labels:['Sep 8','Sep 12','Sep 16','Sep 20','Sep 24','Sep 28','Oct 2'],datasets:[{label:'Filed',data:[42,55,48,71,63,58,74],borderColor:'#2563EB',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.45,borderWidth:3,pointRadius:4,pointBackgroundColor:'#2563EB'},{label:'Resolved',data:[38,50,52,64,60,62,69],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.06)',fill:true,tension:.45,borderWidth:3,pointRadius:4,pointBackgroundColor:'#059669'}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#F1F5F9'},ticks:{font:{size:11,weight:'bold'}}},x:{grid:{display:false},ticks:{font:{size:11,weight:'bold'}}}},maintainAspectRatio:false}});
+  if(t)charts.at=new Chart(t,{type:'bar',data:{labels:statuses,datasets:[{label:'Complaints',data:statusCounts,backgroundColor:['#94A3B8','#F59E0B','#6366F1','#2563EB','#059669','#E11D48','#64748B'],borderRadius:8}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,font:{size:11,weight:'bold'}},grid:{color:'#F1F5F9'}},x:{grid:{display:false},ticks:{font:{size:11,weight:'bold'}}}},maintainAspectRatio:false}});
+  const catMap={};
+  state.complaints.forEach(c=>{catMap[c.category]=(catMap[c.category]||0)+1;});
   const c=$('admCat');
-  if(c)charts.ac=new Chart(c,{type:'doughnut',data:{labels:['Electrical','Plumbing','Network','Cleanliness','Canteen','Others'],datasets:[{data:[24,18,15,12,11,20],backgroundColor:['#F59E0B','#0EA5E9','#6366F1','#10B981','#EC4899','#CBD5E1'],borderWidth:3,borderColor:'#fff'}]},options:{cutout:'62%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10,weight:'bold'}}}},maintainAspectRatio:false}});
+  if(c)charts.ac=new Chart(c,{type:'doughnut',data:{labels:Object.keys(catMap),datasets:[{data:Object.values(catMap),backgroundColor:['#2563EB','#0EA5E9','#6366F1','#10B981','#F59E0B','#EC4899','#8B5CF6'],borderWidth:3,borderColor:'#fff'}]},options:{cutout:'62%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11,weight:'bold'}}}},maintainAspectRatio:false}});
 }
 function adminAnalytics(){
   return `
@@ -1383,7 +1477,7 @@ function openDetail(id){
       <div class="grid grid-cols-3 gap-2 mt-2">${['Under Review','Assigned','In Progress','Resolved','Escalated','Closed'].map(s=>`<button onclick="changeStatus('${c.id}','${s}')" class="text-[12px] font-bold rounded-xl py-2.5 border transition ${c.status===s?'grad-bg text-white border-transparent':'border-slate-200 hover:border-brand-300 hover:bg-brand-50'}">${s}</button>`).join('')}</div>
       <div class="text-[11.5px] font-bold text-slate-400 mt-3">REASSIGN</div>
       <div class="flex gap-2 mt-2"><select id="reassignSel" class="flex-1 border border-slate-200 rounded-xl px-3 py-2.5 text-[13px] font-bold bg-white"><option>Rahul Verma</option><option>Priya Nair</option><option>Suresh Kumar</option><option>Meena Joshi</option><option>Deepak Yadav</option></select><button onclick="reassign('${c.id}')" class="btn-ghost rounded-xl px-4 py-2.5 text-[12.5px] font-bold">Assign</button></div>
-    </div>`:`<div class="bg-white rounded-2xl border border-slate-200 p-5"><div class="font-display font-bold text-[15px]">Need to add info?</div><textarea id="stuNote" rows="2" placeholder="Add a follow-up note or photo description..." class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[13.5px] mt-3 resize-none"></textarea><button onclick="addNote('${c.id}')" class="mt-2.5 btn-primary rounded-xl px-4 py-2.5 text-[12.5px] font-bold w-full">Send Update to Officer</button></div>`}
+    </div>`:`<div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 text-[12.5px] font-medium text-slate-500">Status updates are posted by assigned campus staff and reflected in the timeline below.</div>`}
     <div class="bg-white rounded-2xl border border-slate-200 p-5">
       <div class="font-display font-bold text-[15px] mb-4">Timeline</div>
       ${c.timeline.map((t,i)=>`<div class="timeline-item relative flex gap-3.5 pb-6"><div class="timeline-line"></div><div class="w-9 h-9 rounded-full ${i===c.timeline.length-1?'grad-bg text-white':'bg-slate-100 text-slate-400'} flex items-center justify-center font-extrabold text-[12px] shrink-0 z-10">${i===c.timeline.length-1?'●':'✓'}</div><div class="flex-1"><div class="font-extrabold text-[13px]">${esc(t[0])} <span class="text-slate-400 font-bold">• ${esc(t[1])}</span></div><div class="text-[12.5px] text-slate-600 font-medium mt-0.5">${esc(t[2])}</div></div></div>`).join('')}
@@ -1392,6 +1486,8 @@ function openDetail(id){
 }
 function closeDetail(){$('detailPanel').classList.add('translate-x-full');setTimeout(()=>$('detailOverlay').classList.add('hidden'),300);}
 async function changeStatus(id,s){
+  if(state.submitting) return;
+  state.submitting = true;
   try {
     const note = ($('staffReply')?.value||'').trim();
     const res = await fetch(`/api/v1/complaints/${encodeURIComponent(id)}/status`, {
@@ -1399,16 +1495,21 @@ async function changeStatus(id,s){
       headers: authHeaders(),
       body: JSON.stringify({status: s, note: note, updated_by_name: state.user.name, updated_by_role: state.role})
     });
+    if(res.status === 401){ closeDetail(); handleSessionExpired(); return; }
     const data = await res.json();
     if(!res.ok) throw new Error(data.detail || 'Status update failed');
     await refreshComplaintsFromApi();
-    openDetail(id);renderTab();renderNotifs();
+    openDetail(id);renderTab();renderNotifs();buildSidebar();
     toast('Status updated',`${id} → ${s}`,'success');
   } catch (e) {
     toast('Status update failed', e.message || 'Backend error', 'warn');
+  } finally {
+    state.submitting = false;
   }
 }
 async function reassign(id){
+  if(state.submitting) return;
+  state.submitting = true;
   const v=$('reassignSel').value;
   try {
     const res = await fetch(`/api/v1/complaints/${encodeURIComponent(id)}/reassign`, {
@@ -1416,6 +1517,7 @@ async function reassign(id){
       headers: authHeaders(),
       body: JSON.stringify({assignee_name: v, reassigned_by_name: state.user.name})
     });
+    if(res.status === 401){ closeDetail(); handleSessionExpired(); return; }
     const data = await res.json();
     if(!res.ok) throw new Error(data.detail || 'Reassign failed');
     await refreshComplaintsFromApi();
@@ -1423,6 +1525,8 @@ async function reassign(id){
     toast('Reassigned',`${id} → ${v}`,'success');
   } catch (e) {
     toast('Reassign failed', e.message || 'Backend error', 'warn');
+  } finally {
+    state.submitting = false;
   }
 }
 function genReply(id){
