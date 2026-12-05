@@ -6,10 +6,11 @@ import uuid
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
-from app.core.security import create_access_token, get_current_user, hash_password, verify_password
+from app.core.security import create_access_token, get_current_user, hash_password, revoke_token, verify_password
 from app.db.database import get_db
 from app.models.user import UserModel
 
@@ -87,3 +88,13 @@ def login(req: LoginRequest, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserPublic)
 def me(current_user: UserModel = Depends(get_current_user)):
     return UserPublic.model_validate(current_user)
+
+
+@router.post("/logout", status_code=status.HTTP_200_OK)
+def logout(
+    credentials: HTTPAuthorizationCredentials = Depends(HTTPBearer()),
+    current_user: UserModel = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    revoke_token(credentials.credentials, current_user.id, db)
+    return {"status": "signed_out"}

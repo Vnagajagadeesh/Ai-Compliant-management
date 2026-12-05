@@ -68,7 +68,8 @@ class ComplaintModel(Base):
     
     student_name = Column(String(100), nullable=False)
     student_id = Column(String(50), nullable=False)
-    student_email = Column(String(255), nullable=False)
+    student_email = Column(String(255), nullable=False, index=True)
+    user_id = Column(String(40), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
     
     assignee_name = Column(String(100), default="Unassigned")
     assignee_email = Column(String(255), nullable=True)
@@ -86,7 +87,7 @@ class ComplaintModel(Base):
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
     
     # Relationships
-    department_id = Column(Integer, ForeignKey("departments.id"), nullable=True)
+    department_id = Column(Integer, ForeignKey("departments.id"), nullable=True, index=True)
     department_rel = relationship("DepartmentModel", back_populates="complaints")
     timeline = relationship("ComplaintTimelineModel", back_populates="complaint", cascade="all, delete-orphan", order_by="ComplaintTimelineModel.created_at")
 

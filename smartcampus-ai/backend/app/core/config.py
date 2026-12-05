@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expiration_minutes: int = 1440  # 24 hours
 
+    # --- Optional Supabase Auth Integration ---
+    supabase_url: str = ""
+    supabase_jwt_secret: str = Field(default="", repr=False)
+
     @field_validator("database_url", mode="before")
     @classmethod
     def _normalize_db_url(cls, v: str) -> str:

@@ -3,7 +3,7 @@ SmartCampus AI — Database Setup (SQLAlchemy for PostgreSQL & Local SQLite)
 """
 
 import os
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import NullPool
 
@@ -55,11 +55,23 @@ def get_db():
         db.close()
 
 
+def _ensure_schema_upgrades():
+    """Safely apply idempotent additive column upgrades to existing tables without data loss."""
+    inspector = inspect(engine)
+    if "complaints" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("complaints")}
+        if "user_id" not in cols:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE complaints ADD COLUMN user_id VARCHAR(40)"))
+                conn.execute(text("CREATE INDEX IF NOT EXISTS ix_complaints_user_id ON complaints (user_id)"))
+
+
 def create_tables():
     """Create all tables defined by models inheriting from Base (safe/idempotent)."""
     settings.validate_production_config()
     import app.models  # noqa: F401 — register all models with Base
     Base.metadata.create_all(bind=engine)
+    _ensure_schema_upgrades()
 
 
 def check_database_connection() -> bool:

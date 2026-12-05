@@ -705,6 +705,9 @@ function analyzeComplaint(title, desc, location=''){
    NAVIGATION
 ================================================================== */
 function showView(v){
+  if(v==='dashView' && (!sessionStorage.getItem('sc_token') || !state.user)){
+    v = 'authView';
+  }
   ['landingView','authView','dashView'].forEach(id=>$(id).classList.add('hidden'));
   $(v).classList.remove('hidden');
   window.scrollTo({top:0});
@@ -718,6 +721,10 @@ function pickRole(r){selectedRole=r;paintRolePicker();
 let isRegisterMode = false;
 function toggleAuthMode(){
   isRegisterMode = !isRegisterMode;
+  if(isRegisterMode && selectedRole==='admin'){
+    selectedRole = 'student';
+    paintRolePicker();
+  }
   $('authNameWrap').classList.toggle('hidden', !isRegisterMode);
   $('authHeading').textContent = isRegisterMode ? 'Create account' : 'Sign in';
   $('loginBtn').textContent = isRegisterMode ? 'Register & Sign in →' : 'Sign in →';
@@ -793,6 +800,10 @@ async function loginWithServerUser(user){
 async function refreshComplaintsFromApi(){
   try {
     const res = await fetch('/api/v1/complaints', {headers: authHeaders()});
+    if(res.status === 401){
+      handleSessionExpired();
+      return;
+    }
     if(res.ok){
       const rows = await res.json();
       state.complaints = rows.map(r => ({
@@ -808,7 +819,29 @@ async function refreshComplaintsFromApi(){
     }
   } catch {}
 }
-function logout(){sessionStorage.removeItem('sc_token');destroyCharts();showView('landingView');toast('Signed out','You have been securely signed out.','info');}
+function handleSessionExpired(){
+  sessionStorage.removeItem('sc_token');
+  state.user = null;
+  state.role = null;
+  state.complaints = [];
+  destroyCharts();
+  showView('authView');
+  toast('Session expired','Please sign in again to continue.','info');
+}
+async function logout(){
+  try {
+    if(sessionStorage.getItem('sc_token')){
+      await fetch('/api/v1/auth/logout', {method:'POST', headers: authHeaders()});
+    }
+  } catch {}
+  sessionStorage.removeItem('sc_token');
+  state.user = null;
+  state.role = null;
+  state.complaints = [];
+  destroyCharts();
+  showView('landingView');
+  toast('Signed out','You have been securely signed out.','info');
+}
 
 /* ==================================================================
    SIDEBAR

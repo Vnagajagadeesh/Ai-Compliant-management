@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, Query, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.core.security import get_current_user, require_roles
 from app.db.database import SessionLocal, get_db
@@ -58,7 +58,12 @@ def _run_background_email(method_name: str, **kwargs) -> None:
 @router.post("/triage", response_model=AITriageResponse, summary="Analyze complaint text with AI")
 def triage_complaint(req: AITriageRequest, db: Session = Depends(get_db)):
     """Runs instant NLP triage analysis without saving to the database."""
-    recent_records = db.query(ComplaintModel).order_by(ComplaintModel.created_at.desc()).limit(50).all()
+    recent_records = (
+        db.query(ComplaintModel.id, ComplaintModel.title, ComplaintModel.description)
+        .order_by(ComplaintModel.created_at.desc())
+        .limit(50)
+        .all()
+    )
     existing_list = [{"id": c.id, "title": c.title, "description": c.description} for c in recent_records]
     
     analysis = AITriageService.analyze(req.title, req.description, req.location or "", existing_list)
@@ -74,7 +79,12 @@ def create_complaint(
 ):
     """Submits a complaint, applies AI triage, saves to DB, and sends confirmation email."""
     # Fetch recent complaints for duplicate checking
-    recent_records = db.query(ComplaintModel).order_by(ComplaintModel.created_at.desc()).limit(50).all()
+    recent_records = (
+        db.query(ComplaintModel.id, ComplaintModel.title, ComplaintModel.description)
+        .order_by(ComplaintModel.created_at.desc())
+        .limit(50)
+        .all()
+    )
     existing_list = [{"id": c.id, "title": c.title, "description": c.description} for c in recent_records]
     
     # Perform AI Triage
@@ -101,6 +111,7 @@ def create_complaint(
         student_name=owner_name,
         student_id=owner_id,
         student_email=owner_email,
+        user_id=current_user.id if current_user.role == "student" else None,
         assignee_name=ai_result["assigned_officer"],
         ai_summary=ai_result["summary"],
         ai_confidence=ai_result["confidence"],
@@ -151,11 +162,13 @@ def list_complaints(
     department: Optional[str] = Query(None),
     category: Optional[str] = Query(None),
     student_id: Optional[str] = Query(None),
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
     current_user: UserModel = Depends(get_current_user),
 ):
     """Retrieves complaints scoped by user role (students see their own; staff/admin see all)."""
-    query = db.query(ComplaintModel)
+    query = db.query(ComplaintModel).options(selectinload(ComplaintModel.timeline))
 
     if current_user.role == "student":
         query = query.filter(ComplaintModel.student_email == current_user.email)
@@ -171,7 +184,7 @@ def list_complaints(
     if category:
         query = query.filter(ComplaintModel.category.ilike(f"%{category}%"))
         
-    return query.order_by(ComplaintModel.created_at.desc()).all()
+    return query.order_by(ComplaintModel.created_at.desc()).offset(offset).limit(limit).all()
 
 
 @router.get("/{complaint_id}", response_model=ComplaintResponse, summary="Get complaint by ID")
@@ -181,7 +194,12 @@ def get_complaint(
     current_user: UserModel = Depends(get_current_user),
 ):
     """Retrieves detailed complaint object by ID."""
-    c = db.query(ComplaintModel).filter(ComplaintModel.id == complaint_id).first()
+    c = (
+        db.query(ComplaintModel)
+        .options(selectinload(ComplaintModel.timeline))
+        .filter(ComplaintModel.id == complaint_id)
+        .first()
+    )
     if not c:
         raise HTTPException(status_code=404, detail=f"Complaint {complaint_id} not found.")
     if current_user.role == "student" and c.student_email != current_user.email:
@@ -198,7 +216,12 @@ def update_complaint_status(
     current_user: UserModel = Depends(require_roles("staff", "admin")),
 ):
     """Updates complaint status, logs timeline event, and notifies the student via email."""
-    c = db.query(ComplaintModel).filter(ComplaintModel.id == complaint_id).first()
+    c = (
+        db.query(ComplaintModel)
+        .options(selectinload(ComplaintModel.timeline))
+        .filter(ComplaintModel.id == complaint_id)
+        .first()
+    )
     if not c:
         raise HTTPException(status_code=404, detail=f"Complaint {complaint_id} not found.")
 
@@ -250,7 +273,12 @@ def reassign_complaint(
     current_user: UserModel = Depends(require_roles("staff", "admin")),
 ):
     """Reassigns the assigned officer for a complaint."""
-    c = db.query(ComplaintModel).filter(ComplaintModel.id == complaint_id).first()
+    c = (
+        db.query(ComplaintModel)
+        .options(selectinload(ComplaintModel.timeline))
+        .filter(ComplaintModel.id == complaint_id)
+        .first()
+    )
     if not c:
         raise HTTPException(status_code=404, detail=f"Complaint {complaint_id} not found.")
 
