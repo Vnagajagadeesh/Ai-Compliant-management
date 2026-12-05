@@ -5,9 +5,12 @@ All settings are loaded from environment variables.
 Secrets (SMTP password, JWT secret) are NEVER hard-coded or logged.
 """
 
+import os
+import secrets
+from functools import lru_cache
+from typing import List
 from pydantic_settings import BaseSettings
 from pydantic import Field
-from functools import lru_cache
 
 
 class Settings(BaseSettings):
@@ -19,11 +22,16 @@ class Settings(BaseSettings):
     # --- Application ---
     app_name: str = "SmartCampus AI"
     app_env: str = "development"
-    secret_key: str = Field(default="change-me-in-production", repr=False)
+    secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(32), repr=False)
     debug: bool = True
+    cors_origins: List[str] = ["http://localhost:3000", "http://localhost:8000", "http://127.0.0.1:8000", "https://ai-compliant-management.vercel.app"]
 
     # --- Database ---
-    database_url: str = "sqlite:///./smartcampus.db"
+    database_url: str = (
+        "sqlite:////tmp/smartcampus.db"
+        if os.environ.get("VERCEL")
+        else "sqlite:///./smartcampus.db"
+    )
 
     # --- SMTP / Email ---
     smtp_host: str = "smtp.gmail.com"
@@ -39,7 +47,7 @@ class Settings(BaseSettings):
     voice_agent_fallback_id: str = "P2YJQU8i3wOC75sAJ3f"
 
     # --- JWT ---
-    jwt_secret_key: str = Field(default="change-me-in-production", repr=False)
+    jwt_secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(32), repr=False)
     jwt_algorithm: str = "HS256"
     jwt_expiration_minutes: int = 1440  # 24 hours
 

@@ -130,10 +130,13 @@ class AITriageService:
             "action": "Route to campus helpdesk for manual review."
         }
         
+        def _contains_kw(text: str, kw: str) -> bool:
+            return bool(re.search(rf"\b{re.escape(kw)}\b", text))
+
         for rule in AI_RULES:
             score = 0
             for kw in rule["kw"]:
-                if kw in full_text:
+                if _contains_kw(full_text, kw):
                     score += 3 if " " in kw else 2
             if score > best_rule["score"]:
                 best_rule = {
@@ -147,13 +150,13 @@ class AITriageService:
         urgency = ComplaintPriority.LOW
         reason = "Routine request with no time-sensitive or safety language detected."
         
-        if any(kw in full_text for kw in CRITICAL_KW):
+        if any(_contains_kw(full_text, kw) for kw in CRITICAL_KW):
             urgency = ComplaintPriority.CRITICAL
             reason = "Safety-critical language detected (fire / shock / flooding / injury risk). Auto-escalated."
-        elif any(kw in full_text for kw in HIGH_KW):
+        elif any(_contains_kw(full_text, kw) for kw in HIGH_KW):
             urgency = ComplaintPriority.HIGH
             reason = "Service outage / breakage / deadline-impacting language detected."
-        elif any(kw in full_text for kw in MED_KW):
+        elif any(_contains_kw(full_text, kw) for kw in MED_KW):
             urgency = ComplaintPriority.MEDIUM
             reason = "Functional issue affecting comfort or daily routine."
 

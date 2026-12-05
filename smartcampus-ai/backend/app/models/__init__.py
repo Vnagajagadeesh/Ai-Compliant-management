@@ -1,4 +1,5 @@
 from app.models.email_log import EmailLog
+from app.models.user import UserModel
 from app.models.complaint import (
     ComplaintModel,
     ComplaintStatus,
@@ -9,6 +10,7 @@ from app.models.complaint import (
 
 __all__ = [
     "EmailLog",
+    "UserModel",
     "ComplaintModel",
     "ComplaintStatus",
     "ComplaintPriority",

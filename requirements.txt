@@ -1,0 +1,1 @@
+-r smartcampus-ai/backend/requirements.txt

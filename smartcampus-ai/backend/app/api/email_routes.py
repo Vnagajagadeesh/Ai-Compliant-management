@@ -19,7 +19,8 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings, Settings
-from app.db.database import get_db
+from app.core.security import require_roles
+from app.db.database import SessionLocal, get_db
 from app.schemas.email import (
     SendTestEmailRequest,
     RetryEmailRequest,
@@ -158,11 +159,10 @@ def _send_test_email_task(
         send_func()
 
 
-@router.post("/test", response_model=EmailStatusResponse)
+@router.post("/test", response_model=EmailStatusResponse, dependencies=[Depends(require_roles("admin"))])
 def send_test_email(
     request: SendTestEmailRequest,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
     """
@@ -186,8 +186,15 @@ def send_test_email(
             message="Email is not configured. Set SMTP credentials in .env and EMAIL_ENABLED=true.",
         )
 
-    # Queue the email send as a background task
-    background_tasks.add_task(_send_test_email_task, request.to_email, request.event_type, db)
+    # Queue the email send as a background task with its own session
+    def _bg_test():
+        bg_db = SessionLocal()
+        try:
+            _send_test_email_task(request.to_email, request.event_type, bg_db)
+        finally:
+            bg_db.close()
+
+    background_tasks.add_task(_bg_test)
 
     return EmailStatusResponse(
         success=True,
@@ -199,7 +206,7 @@ def send_test_email(
 # Email logs
 # ────────────────────────────────────────────────────────────
 
-@router.get("/logs", response_model=list[EmailLogResponse])
+@router.get("/logs", response_model=list[EmailLogResponse], dependencies=[Depends(require_roles("staff", "admin"))])
 def get_email_logs(
     complaint_id: str | None = None,
     event_type: str | None = None,
@@ -223,7 +230,7 @@ def get_email_logs(
 # Retry failed emails
 # ────────────────────────────────────────────────────────────
 
-@router.post("/retry", response_model=EmailStatusResponse)
+@router.post("/retry", response_model=EmailStatusResponse, dependencies=[Depends(require_roles("staff", "admin"))])
 def retry_failed_email(
     request: RetryEmailRequest,
     service: EmailService = Depends(_get_email_service),

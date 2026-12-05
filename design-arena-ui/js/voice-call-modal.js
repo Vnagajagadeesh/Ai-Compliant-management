@@ -285,10 +285,17 @@ class SmartCampusVoiceCallModal {
     }
   }
 
-  // Render Real Transcripts Received from SDK
+  // Render Transcripts Received from SDK (escaped to prevent XSS)
   renderTranscripts(transcripts) {
     const list = document.getElementById('voiceTranscriptList');
     if (!transcripts || transcripts.length === 0) return;
+
+    const escHtml = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
 
     list.innerHTML = transcripts.map(t => {
       const isUser = t.sender === "user";
@@ -296,8 +303,8 @@ class SmartCampusVoiceCallModal {
         <div class="flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}">
           ${!isUser ? `<div class="w-6 h-6 rounded-full grad-bg text-[10px] font-bold text-white flex items-center justify-center shrink-0">AI</div>` : ''}
           <div class="max-w-[80%] rounded-2xl px-3.5 py-2 leading-relaxed ${isUser ? 'bg-brand-600 text-white rounded-br-none' : 'bg-slate-800 text-slate-200 border border-slate-700/80 rounded-bl-none'}">
-            <div class="text-[11.5px] font-medium">${t.text}</div>
-            <div class="text-[9px] ${isUser ? 'text-brand-200' : 'text-slate-400'} font-semibold mt-1 text-right">${t.time || ''}</div>
+            <div class="text-[11.5px] font-medium">${escHtml(t.text)}</div>
+            <div class="text-[9px] ${isUser ? 'text-brand-200' : 'text-slate-400'} font-semibold mt-1 text-right">${escHtml(t.time || '')}</div>
           </div>
           ${isUser ? `<div class="w-6 h-6 rounded-full bg-slate-700 text-[10px] font-bold text-white flex items-center justify-center shrink-0">You</div>` : ''}
         </div>

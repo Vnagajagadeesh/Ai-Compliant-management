@@ -10,13 +10,16 @@ REST endpoints for:
   - POST /api/v1/complaints/{id}/reassign: Reassign complaint officer + update timeline + trigger email
 """
 
+import uuid
 from datetime import datetime, timezone
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, Query, status
 from sqlalchemy.orm import Session
 
-from app.db.database import get_db
+from app.core.security import get_current_user, require_roles
+from app.db.database import SessionLocal, get_db
+from app.models.user import UserModel
 from app.models.complaint import (
     ComplaintModel,
     ComplaintStatus,
@@ -39,8 +42,17 @@ router = APIRouter(prefix="/api/v1/complaints", tags=["Complaints"])
 
 def _generate_complaint_id(db: Session) -> str:
     year = datetime.now(timezone.utc).year
-    count = db.query(ComplaintModel).count() + 1
-    return f"CMP-{year}-{count:04d}"
+    return f"CMP-{year}-{uuid.uuid4().hex[:6].upper()}"
+
+
+def _run_background_email(method_name: str, **kwargs) -> None:
+    """Execute EmailService call using a dedicated background DB session."""
+    bg_db = SessionLocal()
+    try:
+        svc = EmailService(bg_db)
+        getattr(svc, method_name)(**kwargs)
+    finally:
+        bg_db.close()
 
 
 @router.post("/triage", response_model=AITriageResponse, summary="Analyze complaint text with AI")
@@ -57,7 +69,8 @@ def triage_complaint(req: AITriageRequest, db: Session = Depends(get_db)):
 def create_complaint(
     req: ComplaintCreate,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: UserModel = Depends(get_current_user),
 ):
     """Submits a complaint, applies AI triage, saves to DB, and sends confirmation email."""
     # Fetch recent complaints for duplicate checking
@@ -70,6 +83,10 @@ def create_complaint(
     
     complaint_id = _generate_complaint_id(db)
     now = datetime.now(timezone.utc)
+
+    owner_name = current_user.name if current_user.role == "student" else req.student_name
+    owner_id = (current_user.student_id or current_user.id) if current_user.role == "student" else req.student_id
+    owner_email = current_user.email if current_user.role == "student" else req.student_email
     
     new_complaint = ComplaintModel(
         id=complaint_id,
@@ -81,9 +98,9 @@ def create_complaint(
         room=req.room,
         status=ComplaintStatus.SUBMITTED,
         priority=ai_result["urgency"],
-        student_name=req.student_name,
-        student_id=req.student_id,
-        student_email=req.student_email,
+        student_name=owner_name,
+        student_id=owner_id,
+        student_email=owner_email,
         assignee_name=ai_result["assigned_officer"],
         ai_summary=ai_result["summary"],
         ai_confidence=ai_result["confidence"],
@@ -110,10 +127,10 @@ def create_complaint(
     db.commit()
     db.refresh(new_complaint)
 
-    # Trigger background email notification
-    email_service = EmailService(db)
+    # Trigger background email notification with isolated session
     background_tasks.add_task(
-        email_service.send_complaint_submitted_email,
+        _run_background_email,
+        "send_complaint_submitted_email",
         to_email=new_complaint.student_email,
         student_name=new_complaint.student_name,
         complaint_id=complaint_id,
@@ -134,10 +151,16 @@ def list_complaints(
     department: Optional[str] = Query(None),
     category: Optional[str] = Query(None),
     student_id: Optional[str] = Query(None),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: UserModel = Depends(get_current_user),
 ):
-    """Retrieves a list of complaints filtered by optional parameters."""
+    """Retrieves complaints scoped by user role (students see their own; staff/admin see all)."""
     query = db.query(ComplaintModel)
+
+    if current_user.role == "student":
+        query = query.filter(ComplaintModel.student_email == current_user.email)
+    elif student_id:
+        query = query.filter(ComplaintModel.student_id == student_id)
     
     if status_filter:
         query = query.filter(ComplaintModel.status == status_filter)
@@ -147,18 +170,22 @@ def list_complaints(
         query = query.filter(ComplaintModel.department.ilike(f"%{department}%"))
     if category:
         query = query.filter(ComplaintModel.category.ilike(f"%{category}%"))
-    if student_id:
-        query = query.filter(ComplaintModel.student_id == student_id)
         
     return query.order_by(ComplaintModel.created_at.desc()).all()
 
 
 @router.get("/{complaint_id}", response_model=ComplaintResponse, summary="Get complaint by ID")
-def get_complaint(complaint_id: str, db: Session = Depends(get_db)):
+def get_complaint(
+    complaint_id: str,
+    db: Session = Depends(get_db),
+    current_user: UserModel = Depends(get_current_user),
+):
     """Retrieves detailed complaint object by ID."""
     c = db.query(ComplaintModel).filter(ComplaintModel.id == complaint_id).first()
     if not c:
         raise HTTPException(status_code=404, detail=f"Complaint {complaint_id} not found.")
+    if current_user.role == "student" and c.student_email != current_user.email:
+        raise HTTPException(status_code=403, detail="Not authorized to view this complaint.")
     return c
 
 
@@ -167,7 +194,8 @@ def update_complaint_status(
     complaint_id: str,
     req: ComplaintUpdateStatus,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: UserModel = Depends(require_roles("staff", "admin")),
 ):
     """Updates complaint status, logs timeline event, and notifies the student via email."""
     c = db.query(ComplaintModel).filter(ComplaintModel.id == complaint_id).first()
@@ -181,7 +209,7 @@ def update_complaint_status(
     c.status = new_status
     c.updated_at = now
 
-    note_text = f"Status changed from '{old_status}' to '{new_status.value}' by {req.updated_by_name}."
+    note_text = f"Status changed from '{old_status}' to '{new_status.value}' by {current_user.name}."
     if req.note:
         note_text += f" Note: {req.note}"
 
@@ -189,18 +217,18 @@ def update_complaint_status(
         complaint_id=complaint_id,
         title=new_status.value,
         description=note_text,
-        actor_name=req.updated_by_name,
-        actor_role=req.updated_by_role,
+        actor_name=current_user.name,
+        actor_role=current_user.role,
         created_at=now
     )
     db.add(timeline_event)
     db.commit()
     db.refresh(c)
 
-    # Trigger background email notification
-    email_service = EmailService(db)
+    # Trigger background email notification with isolated session
     background_tasks.add_task(
-        email_service.send_status_update_email,
+        _run_background_email,
+        "send_status_update_email",
         to_email=c.student_email,
         student_name=c.student_name,
         complaint_id=c.id,
@@ -218,7 +246,8 @@ def reassign_complaint(
     complaint_id: str,
     req: ComplaintReassign,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: UserModel = Depends(require_roles("staff", "admin")),
 ):
     """Reassigns the assigned officer for a complaint."""
     c = db.query(ComplaintModel).filter(ComplaintModel.id == complaint_id).first()
@@ -240,9 +269,9 @@ def reassign_complaint(
     timeline_event = ComplaintTimelineModel(
         complaint_id=complaint_id,
         title="Assigned",
-        description=f"Reassigned from '{old_assignee}' to '{req.assignee_name}' by {req.reassigned_by_name}.",
-        actor_name=req.reassigned_by_name,
-        actor_role="admin",
+        description=f"Reassigned from '{old_assignee}' to '{req.assignee_name}' by {current_user.name}.",
+        actor_name=current_user.name,
+        actor_role=current_user.role,
         created_at=now
     )
     db.add(timeline_event)
@@ -251,9 +280,9 @@ def reassign_complaint(
 
     # If assignee email provided, trigger staff notification email
     if req.assignee_email:
-        email_service = EmailService(db)
         background_tasks.add_task(
-            email_service.send_complaint_assigned_email,
+            _run_background_email,
+            "send_complaint_assigned_email",
             to_email=str(req.assignee_email),
             recipient_name=req.assignee_name,
             complaint_id=c.id,

@@ -14,6 +14,7 @@ from app.core.config import get_settings
 from app.db.database import create_tables
 from app.api.email_routes import router as email_router
 from app.api.complaint_routes import router as complaint_router
+from app.api.auth_routes import router as auth_router
 
 # Configure logging — NEVER log credentials
 logging.basicConfig(
@@ -48,16 +49,17 @@ app = FastAPI(
     redoc_url="/redoc" if settings.debug else None,
 )
 
-# CORS — adjust origins for production
+# CORS — explicit allowed origins (no wildcard with credentials)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 # Register routes
+app.include_router(auth_router)
 app.include_router(email_router)
 app.include_router(complaint_router)
 

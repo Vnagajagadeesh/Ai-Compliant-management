@@ -13,7 +13,13 @@ Branding:
   - Background: #F6F8FB (soft gray)
 """
 
+import html
 from dataclasses import dataclass
+
+
+def _esc(val: object) -> str:
+    """HTML-escape user-supplied text to prevent HTML/XSS injection in emails."""
+    return html.escape(str(val or ""), quote=True)
 
 
 # ────────────────────────────────────────────────────────────
@@ -53,7 +59,7 @@ def _base_layout(title: str, body_html: str) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} — SmartCampus AI</title>
+<title>{_esc(title)} — SmartCampus AI</title>
 <!--[if mso]>
 <noscript>
 <xml>
@@ -117,7 +123,7 @@ def _base_layout(title: str, body_html: str) -> str:
     <div class="footer-brand">SmartCampus AI</div>
     <div class="footer-text">
       Smarter Complaints. Faster Resolution. Better Campus.<br>
-      <a href="mailto:nagajagadeeshvakkalagadda@gmail.com" class="footer-link">Contact Support</a>
+      <a href="mailto:support@smartcampus-demo.local" class="footer-link">Contact Support</a>
       &nbsp;&bull;&nbsp; <a href="#" class="footer-link">Privacy Policy</a>
       &nbsp;&bull;&nbsp; <a href="#" class="footer-link">Terms</a><br><br>
       &copy; 2026 SmartCampus AI. All rights reserved.<br>
@@ -137,12 +143,12 @@ def _base_layout(title: str, body_html: str) -> str:
 # ────────────────────────────────────────────────────────────
 def _status_badge(status: str) -> str:
     fg, bg = STATUS_COLORS.get(status, ("#64748B", "#F1F5F9"))
-    return f'<span class="status-badge" style="color:{fg};background:{bg};">{status}</span>'
+    return f'<span class="status-badge" style="color:{fg};background:{bg};">{_esc(status)}</span>'
 
 
 def _priority_badge(priority: str) -> str:
     fg, bg = PRIORITY_COLORS.get(priority, ("#475569", "#E2E8F0"))
-    return f'<span class="priority-badge" style="color:{fg};background:{bg};">{priority}</span>'
+    return f'<span class="priority-badge" style="color:{fg};background:{bg};">{_esc(priority)}</span>'
 
 
 def _info_row(label: str, value: str) -> str:
@@ -176,21 +182,21 @@ def complaint_submitted_email(
     body = f"""\
     <h1 class="title">Your complaint has been submitted ✓</h1>
     <p class="subtitle">
-      Hi {student_name}, your complaint has been received and AI is analyzing it now.
+      Hi {_esc(student_name)}, your complaint has been received and AI is analyzing it now.
       We'll route it to the right team and keep you updated at every step.
     </p>
 
     <table class="info-grid">
-      {_info_row("Complaint ID", f'<strong>{complaint_id}</strong>')}
-      {_info_row("Category", category)}
+      {_info_row("Complaint ID", f'<strong>{_esc(complaint_id)}</strong>')}
+      {_info_row("Category", _esc(category))}
       {_info_row("Priority", _priority_badge(priority))}
       {_info_row("Status", _status_badge(status))}
-      {_info_row("Submitted", submitted_at)}
+      {_info_row("Submitted", _esc(submitted_at))}
     </table>
 
     <div class="ai-card">
       <div class="ai-label">✦ AI Summary</div>
-      <p style="margin:8px 0 0;font-size:13px;color:#334155;font-style:italic;">"{summary}"</p>
+      <p style="margin:8px 0 0;font-size:13px;color:#334155;font-style:italic;">"{_esc(summary)}"</p>
     </div>
 
     <div style="text-align:center; margin:28px 0 8px;">
@@ -221,17 +227,17 @@ def complaint_assigned_email(
     Sent to both the assigned staff member and the student.
     """
     if is_staff:
-        heading = f"New complaint assigned to you"
+        heading = "New complaint assigned to you"
         intro = (
-            f"Hi {recipient_name}, a {priority.lower()}-priority {category.lower()} "
+            f"Hi {_esc(recipient_name)}, a {_esc(priority.lower())}-priority {_esc(category.lower())} "
             f"complaint has been assigned to you. Please review and take action."
         )
         cta_text = "Review & Take Action →"
     else:
         heading = "Your complaint has been assigned"
         intro = (
-            f"Hi {recipient_name}, your complaint has been assigned to "
-            f"<strong>{assigned_to}</strong> in the <strong>{department}</strong> team. "
+            f"Hi {_esc(recipient_name)}, your complaint has been assigned to "
+            f"<strong>{_esc(assigned_to)}</strong> in the <strong>{_esc(department)}</strong> team. "
             f"They'll review it shortly."
         )
         cta_text = "Track Progress →"
@@ -242,12 +248,12 @@ def complaint_assigned_email(
 
     <div class="card">
       <table class="info-grid" style="margin:0;">
-        {_info_row("Complaint ID", f'<strong>{complaint_id}</strong>')}
-        {_info_row("Title", title)}
-        {_info_row("Category", category)}
+        {_info_row("Complaint ID", f'<strong>{_esc(complaint_id)}</strong>')}
+        {_info_row("Title", _esc(title))}
+        {_info_row("Category", _esc(category))}
         {_info_row("Priority", _priority_badge(priority))}
-        {_info_row("Department", department)}
-        {_info_row("Assigned To", assigned_to)}
+        {_info_row("Department", _esc(department))}
+        {_info_row("Assigned To", _esc(assigned_to))}
         {_info_row("Status", _status_badge("Assigned"))}
       </table>
     </div>
@@ -274,19 +280,19 @@ def status_update_email(
     body = f"""\
     <h1 class="title">Status Update on Your Complaint</h1>
     <p class="subtitle">
-      Hi {student_name}, there's a new update on your complaint.
+      Hi {_esc(student_name)}, there's a new update on your complaint.
     </p>
 
     <div class="card">
       <table class="info-grid" style="margin:0;">
-        {_info_row("Complaint ID", f'<strong>{complaint_id}</strong>')}
-        {_info_row("Title", title)}
+        {_info_row("Complaint ID", f'<strong>{_esc(complaint_id)}</strong>')}
+        {_info_row("Title", _esc(title))}
         {_info_row("Previous Status", _status_badge(old_status))}
         {_info_row("New Status", _status_badge(new_status))}
       </table>
     </div>
 
-    {"<div class='ai-card'><div class='ai-label'>Update Details</div><p style=\"margin:8px 0 0;font-size:13px;color:#334155;\">" + update_note + "</p></div>" if update_note else ""}
+    {"<div class='ai-card'><div class='ai-label'>Update Details</div><p style=\"margin:8px 0 0;font-size:13px;color:#334155;\">" + _esc(update_note) + "</p></div>" if update_note else ""}
 
     <div style="text-align:center; margin:28px 0 8px;">
       <a href="{view_url}" class="btn-primary">View Full Details →</a>
@@ -307,20 +313,20 @@ def staff_response_email(
 ) -> EmailContent:
     """Email sent to student when staff responds to their complaint."""
     body = f"""\
-    <h1 class="title">New response from {staff_name}</h1>
+    <h1 class="title">New response from {_esc(staff_name)}</h1>
     <p class="subtitle">
-      Hi {student_name}, {staff_name} has sent an update regarding your complaint.
+      Hi {_esc(student_name)}, {_esc(staff_name)} has sent an update regarding your complaint.
     </p>
 
     <div class="card">
-      <p style="font-size:13px;color:#334155;margin:0;"><strong>{complaint_id}</strong> — {title}</p>
+      <p style="font-size:13px;color:#334155;margin:0;"><strong>{_esc(complaint_id)}</strong> — {_esc(title)}</p>
     </div>
 
     <div class="ai-card">
       <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.06em;">
-        💬 Message from {staff_name}
+        💬 Message from {_esc(staff_name)}
       </div>
-      <p style="margin:10px 0 0;font-size:14px;color:#0F1F3D;line-height:1.6;">{message}</p>
+      <p style="margin:10px 0 0;font-size:14px;color:#0F1F3D;line-height:1.6;">{_esc(message)}</p>
     </div>
 
     <div style="text-align:center; margin:28px 0 8px;">
@@ -344,15 +350,15 @@ def information_request_email(
     body = f"""\
     <h1 class="title">Additional information needed</h1>
     <p class="subtitle">
-      Hi {student_name}, the team needs more information to resolve your complaint.
+      Hi {_esc(student_name)}, the team needs more information to resolve your complaint.
       Please respond at your earliest convenience.
     </p>
 
     <div class="card">
       <table class="info-grid" style="margin:0;">
-        {_info_row("Complaint ID", f'<strong>{complaint_id}</strong>')}
-        {_info_row("Title", title)}
-        {_info_row("Requested By", staff_name)}
+        {_info_row("Complaint ID", f'<strong>{_esc(complaint_id)}</strong>')}
+        {_info_row("Title", _esc(title))}
+        {_info_row("Requested By", _esc(staff_name))}
       </table>
     </div>
 
@@ -360,7 +366,7 @@ def information_request_email(
       <div style="font-size:11px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:0.06em;">
         ⚠ Information Requested
       </div>
-      <p style="margin:10px 0 0;font-size:14px;color:#78350F;line-height:1.6;">{request_message}</p>
+      <p style="margin:10px 0 0;font-size:14px;color:#78350F;line-height:1.6;">{_esc(request_message)}</p>
     </div>
 
     <div style="text-align:center; margin:28px 0 8px;">
@@ -389,21 +395,21 @@ def escalation_email(
     body = f"""\
     <h1 class="title">🚨 Complaint Escalated</h1>
     <p class="subtitle">
-      Hi {recipient_name}, a complaint has been escalated and requires your immediate attention.
+      Hi {_esc(recipient_name)}, a complaint has been escalated and requires your immediate attention.
     </p>
 
     <div style="background:#FFE4E6;border:1px solid #FECDD3;border-radius:12px;padding:20px;margin:16px 0;">
       <table class="info-grid" style="margin:0;">
-        {_info_row("Complaint ID", f'<strong style="color:#E11D48;">{complaint_id}</strong>')}
-        {_info_row("Title", title)}
-        {_info_row("Category", category)}
+        {_info_row("Complaint ID", f'<strong style="color:#E11D48;">{_esc(complaint_id)}</strong>')}
+        {_info_row("Title", _esc(title))}
+        {_info_row("Category", _esc(category))}
         {_info_row("Priority", _priority_badge(priority))}
-        {_info_row("Escalated By", escalated_by)}
+        {_info_row("Escalated By", _esc(escalated_by))}
         {_info_row("Status", _status_badge("Escalated"))}
       </table>
     </div>
 
-    {"<div class='card'><div style='font-size:11px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:0.06em;'>Escalation Reason</div><p style=\"margin:8px 0 0;font-size:13px;color:#334155;\">" + reason + "</p></div>" if reason else ""}
+    {"<div class='card'><div style='font-size:11px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:0.06em;'>Escalation Reason</div><p style=\"margin:8px 0 0;font-size:13px;color:#334155;\">" + _esc(reason) + "</p></div>" if reason else ""}
 
     <div style="text-align:center; margin:28px 0 8px;">
       <a href="{view_url}" class="btn-primary" style="background:linear-gradient(135deg,#E11D48,#BE123C);">
@@ -429,16 +435,16 @@ def resolution_submitted_email(
     body = f"""\
     <h1 class="title">Your complaint has been resolved ✓</h1>
     <p class="subtitle">
-      Hi {student_name}, great news — the team has submitted a resolution for your complaint.
+      Hi {_esc(student_name)}, great news — the team has submitted a resolution for your complaint.
       Please verify that the issue is actually fixed.
     </p>
 
     <div class="card">
       <table class="info-grid" style="margin:0;">
-        {_info_row("Complaint ID", f'<strong>{complaint_id}</strong>')}
-        {_info_row("Title", title)}
+        {_info_row("Complaint ID", f'<strong>{_esc(complaint_id)}</strong>')}
+        {_info_row("Title", _esc(title))}
         {_info_row("Status", _status_badge("Resolved"))}
-        {_info_row("Resolved On", resolved_at)}
+        {_info_row("Resolved On", _esc(resolved_at))}
       </table>
     </div>
 
@@ -446,7 +452,7 @@ def resolution_submitted_email(
       <div style="font-size:11px;font-weight:700;color:#065F46;text-transform:uppercase;letter-spacing:0.06em;">
         ✓ Resolution Summary
       </div>
-      <p style="margin:10px 0 0;font-size:14px;color:#064E3B;line-height:1.6;">{resolution_summary}</p>
+      <p style="margin:10px 0 0;font-size:14px;color:#064E3B;line-height:1.6;">{_esc(resolution_summary)}</p>
     </div>
 
     <div style="text-align:center; margin:28px 0 8px;">
@@ -477,13 +483,13 @@ def feedback_request_email(
     body = f"""\
     <h1 class="title">How did we do? ★</h1>
     <p class="subtitle">
-      Hi {student_name}, your complaint <strong>{complaint_id}</strong> was resolved by
-      <strong>{resolved_by}</strong>. We'd love to hear your feedback — it helps us
+      Hi {_esc(student_name)}, your complaint <strong>{_esc(complaint_id)}</strong> was resolved by
+      <strong>{_esc(resolved_by)}</strong>. We'd love to hear your feedback — it helps us
       improve and recognizes great staff work.
     </p>
 
     <div class="card">
-      <p style="font-size:13px;color:#334155;margin:0;">{title}</p>
+      <p style="font-size:13px;color:#334155;margin:0;">{_esc(title)}</p>
     </div>
 
     <div style="text-align:center; margin:20px 0;">
