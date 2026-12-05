@@ -61,7 +61,7 @@ def create_access_token(payload: Dict[str, Any], expires_minutes: Optional[int] 
     header_b64 = _b64url_encode(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
     body_b64 = _b64url_encode(json.dumps(body, separators=(",", ":")).encode())
     signing_input = f"{header_b64}.{body_b64}".encode("ascii")
-    sig = hmac.new(settings.jwt_secret_key.encode("utf-8"), signing_input, hashlib.sha256).digest()
+    sig = hmac.new(settings.effective_jwt_secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
     return f"{header_b64}.{body_b64}.{_b64url_encode(sig)}"
 
 
@@ -73,7 +73,7 @@ def decode_access_token(token: str) -> Dict[str, Any]:
             raise ValueError("Malformed token")
         header_b64, body_b64, sig_b64 = parts
         signing_input = f"{header_b64}.{body_b64}".encode("ascii")
-        expected_sig = hmac.new(settings.jwt_secret_key.encode("utf-8"), signing_input, hashlib.sha256).digest()
+        expected_sig = hmac.new(settings.effective_jwt_secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
         actual_sig = _b64url_decode(sig_b64)
         if not hmac.compare_digest(actual_sig, expected_sig):
             raise ValueError("Invalid signature")

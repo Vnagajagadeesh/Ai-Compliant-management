@@ -8,7 +8,7 @@ Models for:
   - ComplaintAttachment: Image/file attachments for evidence
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum as PyEnum
 from typing import Optional, List
 
@@ -82,8 +82,8 @@ class ComplaintModel(Base):
     predicted_eta = Column(String(50), default="~2 days")
     ai_action = Column(Text, nullable=True)
     
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False, index=True)
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
     
     # Relationships
     department_id = Column(Integer, ForeignKey("departments.id"), nullable=True)
@@ -100,6 +100,6 @@ class ComplaintTimelineModel(Base):
     description = Column(Text, nullable=False)
     actor_name = Column(String(100), default="System AI")
     actor_role = Column(String(50), default="system")
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     complaint = relationship("ComplaintModel", back_populates="timeline")

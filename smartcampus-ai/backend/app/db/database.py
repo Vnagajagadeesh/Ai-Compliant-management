@@ -1,24 +1,41 @@
 """
-SmartCampus AI — Database Setup (SQLAlchemy + SQLite)
+SmartCampus AI — Database Setup (SQLAlchemy for PostgreSQL & Local SQLite)
 """
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+import os
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
 settings = get_settings()
 
-# For SQLite, need check_same_thread=False for FastAPI's async usage
-connect_args = {}
-if settings.database_url.startswith("sqlite"):
-    connect_args["check_same_thread"] = False
 
-engine = create_engine(
-    settings.database_url,
-    connect_args=connect_args,
-    echo=settings.debug,
-)
+def build_engine(database_url: str | None = None):
+    url = database_url or settings.effective_database_url
+    kwargs: dict = {"echo": settings.debug}
+
+    if url.startswith("sqlite"):
+        kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        # Serverless environments (Vercel) should not hold persistent idle pools across invocations.
+        if os.environ.get("VERCEL"):
+            kwargs["poolclass"] = NullPool
+        else:
+            kwargs["pool_pre_ping"] = True
+            kwargs["pool_size"] = 5
+            kwargs["max_overflow"] = 10
+
+    return create_engine(url, **kwargs)
+
+
+# In production without DATABASE_URL, defer failure to validate_production_config() / first DB use
+# so static ASGI module inspection does not mask the explicit configuration error.
+if settings.is_production and not settings.database_url:
+    engine = create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False})
+else:
+    engine = build_engine()
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -30,6 +47,7 @@ class Base(DeclarativeBase):
 
 def get_db():
     """FastAPI dependency — yields a database session, auto-closes on completion."""
+    settings.validate_production_config()
     db = SessionLocal()
     try:
         yield db
@@ -38,6 +56,15 @@ def get_db():
 
 
 def create_tables():
-    """Create all tables defined by models inheriting from Base."""
+    """Create all tables defined by models inheriting from Base (safe/idempotent)."""
+    settings.validate_production_config()
     import app.models  # noqa: F401 — register all models with Base
     Base.metadata.create_all(bind=engine)
+
+
+def check_database_connection() -> bool:
+    """Execute lightweight SELECT 1 health check against configured database."""
+    settings.validate_production_config()
+    with engine.connect() as conn:
+        conn.execute(text("SELECT 1"))
+    return True

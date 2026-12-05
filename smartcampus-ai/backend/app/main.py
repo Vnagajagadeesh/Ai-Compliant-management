@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.core.config import get_settings
-from app.db.database import create_tables
+from app.db.database import check_database_connection, create_tables
 from app.api.email_routes import router as email_router
 from app.api.complaint_routes import router as complaint_router
 from app.api.auth_routes import router as auth_router
@@ -85,11 +85,13 @@ def serve_frontend():
 
 @app.get("/api/health")
 def health_check():
-    """Health check endpoint."""
+    """Health check endpoint reporting app and database readiness without exposing credentials."""
+    db_ok = check_database_connection()
     return {
-        "status": "healthy",
+        "status": "healthy" if db_ok else "degraded",
         "service": "SmartCampus AI",
         "version": "1.0.0",
+        "database": "connected" if db_ok else "unavailable",
     }
 
 
